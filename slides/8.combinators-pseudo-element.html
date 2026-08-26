@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>Combinators and Pseudo Elements</title>
+
+    <link rel="stylesheet" href="../configs/dist/reset.css" />
+    <link rel="stylesheet" href="../configs/dist/reveal.css" />
+    <link rel="stylesheet" href="../configs/dist/theme/black.css" />
+    <link rel="stylesheet" href="../configs/plugin/highlight/monokai.css" />
+
+    <style>
+      :root {
+        --bg-1: #07131f;
+        --bg-2: #12395d;
+        --panel: rgba(8, 19, 35, 0.92);
+        --panel-soft: rgba(255, 255, 255, 0.07);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f7fbff;
+        --muted: #bfd2e4;
+        --sky: #7dd3fc;
+        --mint: #86efac;
+        --yellow: #fde68a;
+        --peach: #fdba74;
+        --rose: #fda4af;
+        --ink: #19324c;
+      }
+
+      .reveal {
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(125, 211, 252, 0.18), transparent 24%), radial-gradient(circle at bottom right, rgba(134, 239, 172, 0.12), transparent 22%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      }
+
+      .reveal .slides section,
+      .reveal .slides section section {
+        text-align: left;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        text-transform: none;
+        letter-spacing: -0.03em;
+      }
+
+      .reveal pre {
+        width: 100%;
+        margin: 0;
+        border-radius: 18px;
+        box-shadow: none;
+      }
+
+      .reveal pre code {
+        max-height: 260px;
+        padding: 14px !important;
+        font-size: 0.54em !important;
+        line-height: 1.45;
+      }
+
+      .lesson-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 22px 24px;
+        box-shadow: 0 20px 42px rgba(0, 0, 0, 0.24);
+      }
+
+      .compact {
+        padding: 18px 20px;
+      }
+
+      .tag-pill {
+        display: inline-block;
+        color: var(--sky);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        padding: 7px 12px;
+        font-size: 0.42em !important;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: 58px !important;
+        line-height: 1.04;
+        margin-bottom: 0.16em;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .sky {
+        color: var(--sky);
+      }
+
+      .mint {
+        color: var(--mint);
+      }
+
+      .yellow {
+        color: var(--yellow);
+      }
+
+      .two-col,
+      .three-col,
+      .compare-grid,
+      .practice-grid {
+        display: grid;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .two-col {
+        grid-template-columns: 1.04fr 0.96fr;
+      }
+
+      .three-col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .compare-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .practice-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card,
+      .mini-card,
+      .demo-card,
+      .compare-cell {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 14px 16px;
+      }
+
+      .card h3,
+      .mini-card h3,
+      .demo-card h3,
+      .compare-cell h3 {
+        margin: 0 0 8px;
+        font-size: 0.58em !important;
+      }
+
+      .card p,
+      .mini-card p,
+      .demo-card p,
+      .compare-cell p,
+      .rule-list li,
+      .tiny-list li,
+      .selector-label,
+      .selector-note {
+        margin: 0;
+        font-size: 0.43em !important;
+        line-height: 1.42;
+      }
+
+      .rule-list,
+      .tiny-list {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0 0;
+      }
+
+      .rule-list li + li,
+      .tiny-list li + li {
+        margin-top: 7px;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .chip,
+      .badge {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 0.39em !important;
+      }
+
+      .browser-card {
+        background: #f8fbff;
+        color: var(--ink);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 34px rgba(0, 0, 0, 0.22);
+      }
+
+      .browser-top {
+        background: #dceaf8;
+        padding: 10px 14px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .browser-body {
+        padding: 18px;
+      }
+
+      .scene {
+        border-radius: 20px;
+        background: linear-gradient(180deg, #eef8ff, #dcefff);
+        padding: 18px;
+      }
+
+      .family-tree,
+      .magazine,
+      .practice-scene {
+        display: grid;
+        gap: 12px;
+      }
+
+      .tree-row,
+      .article-card,
+      .practice-box {
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(25, 63, 97, 0.14);
+        border-radius: 16px;
+        padding: 12px;
+      }
+
+      .tree-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #23415d;
+        font-size: 20px;
+      }
+
+      .indent-1 {
+        margin-left: 24px;
+      }
+
+      .indent-2 {
+        margin-left: 48px;
+      }
+
+      .b-parent {
+        background: #3b82f6;
+        color: white;
+      }
+
+      .b-child {
+        background: #10b981;
+        color: white;
+      }
+
+      .b-sibling {
+        background: #f59e0b;
+        color: white;
+      }
+
+      .b-general {
+        background: #fb7185;
+        color: white;
+      }
+
+      .selector-card {
+        border-radius: 18px;
+        background: rgba(11, 27, 44, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 6px 12px;
+      }
+
+      .selector-card strong {
+        display: block;
+        font-size: 0.42em;
+        margin-bottom: 6px;
+      }
+
+      .selector-note {
+        color: var(--muted);
+      }
+
+      .compare-cell code,
+      .selector-card code,
+      .practice-box code {
+        color: var(--yellow);
+      }
+
+      .article-card h4,
+      .practice-box h4 {
+        margin: 0 0 8px;
+        color: #1a3a57;
+        font-size: 0.42em;
+      }
+
+      .article-card p,
+      .practice-box p,
+      .article-card li {
+        color: #32506c;
+        font-size: 0.38em;
+        line-height: 1.45;
+      }
+
+      .article-card ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+      }
+
+      .fake-tag {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(125, 211, 252, 0.18);
+        color: #1e4c73;
+        font-size: 0.34em;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .demo-title {
+        font-size: 0.68em !important;
+        color: #163552;
+        margin: 0 0 6px;
+      }
+
+      .demo-copy {
+        font-size: 0.4em !important;
+        color: #3f5e7c;
+      }
+
+      .quote-line::before {
+        content: "“";
+        color: #0ea5e9;
+        font-size: 1.3em;
+        font-weight: 800;
+        margin-right: 4px;
+      }
+
+      .quote-line::after {
+        content: "”";
+        color: #0ea5e9;
+        font-size: 1.3em;
+        font-weight: 800;
+        margin-left: 4px;
+      }
+
+      .news-title::first-letter {
+        font-size: 2.2em;
+        color: #f97316;
+        font-weight: 800;
+        float: left;
+        line-height: 0.88;
+        padding-right: 6px;
+      }
+
+      .selection-demo {
+        background: linear-gradient(90deg, rgba(14, 165, 233, 0.16), rgba(249, 115, 22, 0.12));
+      }
+
+      .selection-demo::selection {
+        background: #0ea5e9;
+        color: white;
+      }
+
+      .todo-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .todo-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #284866;
+        background: rgba(255, 255, 255, 0.84);
+        border-radius: 14px;
+        padding: 10px 12px;
+      }
+
+      .todo-item::before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #22c55e, #16a34a);
+        box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.14);
+      }
+
+      .callout {
+        border-left: 4px solid var(--sky);
+        padding-left: 12px;
+      }
+
+      .center {
+        text-align: center !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">CSS Selectors Deep Dive</div>
+            <h1 class="hero-title">Combinators & <br />Pseudo-elements</h1>
+            <div class="two-col">
+              <div>
+                <p class="muted" style="font-size: 0.54em; line-height: 1.45">
+                  `Combinator` нь элементүүдийн <span class="sky">харилцаа</span>-г заана. `Pseudo-element` нь элементийн <span class="mint">нэг хэсгийг</span> style хийдэг.
+                </p>
+                <div class="chip-row">
+                  <div class="chip">`div p`</div>
+                  <div class="chip">`div > p`</div>
+                  <div class="chip">`h2 + p`</div>
+                  <div class="chip">`li ~ li`</div>
+                  <div class="chip">`::before`</div>
+                  <div class="chip">`::after`</div>
+                </div>
+              </div>
+
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #ff7b7b"></span>
+                  <span class="dot" style="background: #ffd86b"></span>
+                  <span class="dot" style="background: #7be495"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="scene">
+                    <div class="family-tree">
+                      <div class="tree-row"><span class="badge b-parent">div</span> parent element</div>
+                      <div class="tree-row indent-1"><span class="badge b-child">h2</span> child</div>
+                      <div class="tree-row indent-1"><span class="badge b-child">p</span> child</div>
+                      <div class="tree-row indent-2"><span class="badge b-general">span</span> descendant</div>
+                      <div class="tree-row"><span class="badge b-sibling">p</span> sibling relationship</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">1. Combinators</div>
+            <div class="compare-grid">
+              <div class="compare-cell">
+                <h3 class="sky">Descendant</h3>
+                <p><code>`section p`</code></p>
+                <ul class="tiny-list">
+                  <li>`section` доторх бүх `p`</li>
+                  <li>Завсартай бичдэг</li>
+                </ul>
+              </div>
+              <div class="compare-cell">
+                <h3 class="mint">Child</h3>
+                <p><code>`section > p`</code></p>
+                <ul class="tiny-list">
+                  <li>Зөвхөн шууд child</li>
+                  <li>1 түвшин доош</li>
+                </ul>
+              </div>
+              <div class="compare-cell">
+                <h3 class="yellow">Adjacent sibling</h3>
+                <p><code>`h2 + p`</code></p>
+                <ul class="tiny-list">
+                  <li>`h2`-ийн яг дараах `p`</li>
+                  <li>Ганц элемент</li>
+                </ul>
+              </div>
+              <div class="compare-cell">
+                <h3 style="color: var(--rose)">General sibling</h3>
+                <p><code>`h2 ~ p`</code></p>
+                <ul class="tiny-list">
+                  <li>`h2`-ийн дараах бүх `p`</li>
+                  <li>Нэг parent дотор</li>
+                </ul>
+              </div>
+            </div>
+
+            <pre style="margin-top: 14px"><code class="hljs css" data-trim data-line-numbers>
+section p { color: dodgerblue; }
+section > p { font-weight: 700; }
+h2 + p { background: #fef3c7; }
+h2 ~ p { border-left: 4px solid tomato; }
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">2. Visual Example</div>
+            <div class="two-col">
+              <div class="card">
+                <h3 style="color: var(--mint)">HTML бүтэц</h3>
+                <pre><code class="hljs html" data-trim data-line-numbers>
+&lt;section class="news"&gt;
+  &lt;h2&gt;Today&lt;/h2&gt;
+  &lt;p&gt;First paragraph&lt;/p&gt;
+  &lt;div&gt;
+    &lt;p&gt;Nested paragraph&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p&gt;Last paragraph&lt;/p&gt;
+&lt;/section&gt;
+                </code></pre>
+              </div>
+
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #ff7b7b"></span>
+                  <span class="dot" style="background: #ffd86b"></span>
+                  <span class="dot" style="background: #7be495"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="scene">
+                    <div class="selector-card">
+                      <strong>`section p`</strong>
+                      <p class="selector-note">First paragraph, Nested paragraph, Last paragraph гурвыг бүгдийг нь сонгоно.</p>
+                    </div>
+                    <div class="selector-card" style="margin-top: 10px">
+                      <strong>`section > p`</strong>
+                      <p class="selector-note">Nested paragraph-ийг алгасаад зөвхөн шууд 2 `p`-г сонгоно.</p>
+                    </div>
+                    <div class="selector-card" style="margin-top: 10px">
+                      <strong>`h2 + p`</strong>
+                      <p class="selector-note">`Today` гарчгийн яг дараах First paragraph-ийг л сонгоно.</p>
+                    </div>
+                    <div class="selector-card" style="margin-top: 10px">
+                      <strong>`h2 ~ p`</strong>
+                      <p class="selector-note">`h2`-ийн дараа байгаа sibling `p`-үүдийг сонгоно. Nested paragraph орохгүй.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">3. Pseudo-elements</div>
+            <div class="three-col">
+              <div class="card">
+                <h3 style="color: var(--sky)">`::before`</h3>
+                <p>Элементийн эхэнд виртуал content нэмнэ.</p>
+                <pre style="margin-top: 10px"><code class="hljs css" data-trim data-line-numbers>
+.note::before {
+  content: "Tip: ";
+  color: #0ea5e9;
+}
+                </code></pre>
+              </div>
+
+              <div class="card">
+                <h3 style="color: var(--mint)">`::after`</h3>
+                <p>Элементийн төгсгөлд icon, underline, badge нэмж болно.</p>
+                <pre style="margin-top: 10px"><code class="hljs css" data-trim data-line-numbers>
+.new::after {
+  content: " new";
+  color: #22c55e;
+}
+                </code></pre>
+              </div>
+
+              <div class="card">
+                <h3 style="color: var(--yellow)">Бусад түгээмэл</h3>
+                <ul class="rule-list">
+                  <li>`::first-letter` = эхний үсэг</li>
+                  <li>`::first-line` = эхний мөр</li>
+                  <li>`::selection` = drag хийж сонгосон хэсэг</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">4. Pseudo-element Demo</div>
+            <div class="two-col">
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #ff7b7b"></span>
+                  <span class="dot" style="background: #ffd86b"></span>
+                  <span class="dot" style="background: #7be495"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="scene">
+                    <div class="article-card">
+                      <div class="fake-tag">Magazine</div>
+                      <h3 class="demo-title news-title">CSS can tell a better visual story</h3>
+                      <p class="demo-copy selection-demo">Pseudo-element ашиглаад icon, decorative quote, drop cap, selection color зэрэг жижиг detail-уудыг HTML-ээ нэмэхгүйгээр хийж болдог.</p>
+                      <p class="demo-copy quote-line" style="margin-top: 10px">Small details make the interface feel polished.</p>
+                    </div>
+
+                    <div class="todo-list">
+                      <div class="todo-item">Homework-оо дуусгах</div>
+                      <div class="todo-item">CSS selector-оо давтах</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="color: var(--peach)">Энэ demo дээр юу болж байна вэ?</h3>
+                <ul class="rule-list">
+                  <li>`::first-letter` нь гарчгийн эхний үсгийг томруулж байна.</li>
+                  <li>`::before`, `::after` нь ишлэл шиг чимэглэл нэмж байна.</li>
+                  <li>`::selection` нь текст drag хийхэд өнгө сольж байна.</li>
+                  <li>`::before`-ийг checklist дугуй хийхэд ашиглаж байна.</li>
+                </ul>
+                <pre style="margin-top: 12px"><code class="hljs css" data-trim data-line-numbers>
+.todo-item::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+                </code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">5. Practice</div>
+            <div class="practice-grid">
+              <div class="practice-box">
+                <h4>Даалгавар 1</h4>
+                <p>Navbar доторх бүх link-ийг сонгох selector бич.</p>
+                <p class="callout" style="margin-top: 10px"><code>`nav a`</code></p>
+              </div>
+
+              <div class="practice-box">
+                <h4>Даалгавар 2</h4>
+                <p>`.card`-ийн шууд зурагт radius өгөх selector бич.</p>
+                <p class="callout" style="margin-top: 10px"><code>`.card > img`</code></p>
+              </div>
+
+              <div class="practice-box">
+                <h4>Даалгавар 3</h4>
+                <p>`h3`-ийн яг дараах тайлбар `p`-г онцлох selector бич.</p>
+                <p class="callout" style="margin-top: 10px"><code>`h3 + p`</code></p>
+              </div>
+
+              <div class="practice-box">
+                <h4>Даалгавар 4</h4>
+                <p>List item бүрийн урд check icon хийхэд ямар pseudo-element тохиромжтой вэ?</p>
+                <p class="callout" style="margin-top: 10px"><code>`::before`</code></p>
+              </div>
+            </div>
+
+            <div class="card center" style="margin-top: 14px">
+              <h3 style="margin-bottom: 6px">Санамж</h3>
+              <p>`Combinator` = элементүүдийн холбоо. `Pseudo-element` = элементийн доторх харагдах хэсэг.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a href="/">
+      <img src="../logo-white.svg" width="200" style="position: absolute; top: 10px; left: 10px" alt="Pinecone Academy" />
+    </a>
+
+    <script src="../configs/dist/reveal.js"></script>
+    <script src="../configs/plugin/notes/notes.js"></script>
+    <script src="../configs/plugin/markdown/markdown.js"></script>
+    <script src="../configs/plugin/highlight/highlight.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

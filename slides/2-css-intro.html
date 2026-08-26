@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>CSS Intro</title>
+
+    <link rel="stylesheet" href="../configs/dist/reset.css" />
+    <link rel="stylesheet" href="../configs/dist/reveal.css" />
+    <link rel="stylesheet" href="../configs/dist/theme/black.css" />
+    <link rel="stylesheet" href="../configs/plugin/highlight/monokai.css" />
+    <style>
+      :root {
+        --bg-1: #0b1324;
+        --bg-2: #17304d;
+        --panel: rgba(7, 17, 33, 0.9);
+        --panel-soft: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f7fbff;
+        --muted: #c2d3e5;
+        --mint: #8ef7c6;
+        --sky: #63cfff;
+        --peach: #ffb387;
+        --yellow: #ffe483;
+        --pink: #ff7fa5;
+      }
+
+      .reveal {
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(99, 207, 255, 0.15), transparent 26%),
+          radial-gradient(circle at bottom right, rgba(142, 247, 198, 0.15), transparent 24%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      }
+
+      .reveal .slides section,
+      .reveal .slides section section {
+        text-align: left;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        text-transform: none;
+        letter-spacing: -0.03em;
+      }
+
+      .reveal pre {
+        width: 100%;
+        margin: 0;
+        border-radius: 20px;
+        box-shadow: none;
+      }
+
+      .reveal pre code {
+        max-height: 420px;
+        padding: 16px !important;
+        font-size: 0.7em;
+        line-height: 1.45;
+      }
+
+      .hero-title {
+        font-size: 2.2em;
+        line-height: 1.04;
+        margin-bottom: 0.18em;
+      }
+
+      .accent {
+        color: var(--mint);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .center {
+        text-align: center !important;
+      }
+
+      .lesson-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+      }
+
+      .lesson-card.compact {
+        padding: 22px;
+      }
+
+      .tag-pill,
+      .mini-card,
+      .chip,
+      .browser-card,
+      .property-card {
+        border: 1px solid var(--line);
+      }
+
+      .tag-pill {
+        display: inline-block;
+        color: var(--sky);
+        background: rgba(255, 255, 255, 0.06);
+        padding: 8px 14px;
+        font-size: 0.5em;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .two-col.equal {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card-grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mini-card,
+      .property-card {
+        background: var(--panel-soft);
+        border-radius: 22px;
+        padding: 16px 18px;
+      }
+
+      .mini-card h4,
+      .property-card h4 {
+        margin: 0 0 10px;
+        font-size: 0.6em;
+      }
+
+      .rule-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 0.6em;
+        line-height: 1.6;
+      }
+
+      .rule-list li {
+        margin-bottom: 10px;
+      }
+
+      .browser-card {
+        background: #f8fbff;
+        color: #17304d;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .browser-top {
+        background: #d9e9fb;
+        padding: 12px 16px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .browser-body {
+        padding: 20px;
+      }
+
+      .demo-box {
+        background: linear-gradient(135deg, #dff8ff, #f5ffe8);
+        color: #17304d;
+        border-radius: 22px;
+        padding: 18px;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .chip {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-size: 0.48em;
+      }
+
+      .property-card p,
+      .mini-card p {
+        font-size: 0.5em;
+        line-height: 1.45;
+        margin: 0;
+      }
+
+      .color-swatches {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .swatch {
+        border-radius: 18px;
+        padding: 16px 12px;
+        color: #10233f;
+        font-size: 0.46em;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .font-sample {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px dashed rgba(255, 255, 255, 0.22);
+        border-radius: 18px;
+        padding: 14px 16px;
+        margin-top: 12px;
+      }
+
+      .font-sample + .font-sample {
+        margin-top: 10px;
+      }
+
+      .box-model {
+        margin-top: 12px;
+        text-align: center;
+        color: #17304d;
+        font-weight: 700;
+      }
+
+      .box-margin {
+        background: #ffd6a5;
+        padding: 18px;
+        border-radius: 26px;
+      }
+
+      .box-border {
+        background: #fdffb6;
+        padding: 16px;
+        border: 3px solid #f6a400;
+        border-radius: 20px;
+      }
+
+      .box-padding {
+        background: #caffbf;
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .box-content {
+        background: #9bf6ff;
+        padding: 18px;
+        border-radius: 12px;
+      }
+
+      .inline-demo span,
+      .block-demo div {
+        background: #e6f4ff;
+        border: 1px solid #9bc7ef;
+        color: #17304d;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 0.52em;
+      }
+
+      .inline-demo span {
+        display: inline;
+      }
+
+      .block-demo div + div,
+      .inline-demo span + span {
+        margin-top: 10px;
+        margin-left: 8px;
+      }
+
+      .inline-demo {
+        line-height: 2.3;
+      }
+
+      .selector-list code,
+      .property-card code,
+      .mini-card code,
+      .rule-list code {
+        color: var(--yellow);
+      }
+
+      .selector-list {
+        font-size: 0.56em;
+        line-height: 1.65;
+      }
+
+      .practice-shot {
+        display: block;
+        margin: 14px auto 0;
+        height: 68vh;
+        object-fit: contain;
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.26);
+      }
+
+      @media (max-width: 900px) {
+        .two-col,
+        .two-col.equal,
+        .card-grid,
+        .card-grid.three,
+        .color-swatches {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-title {
+          font-size: 1.8em;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="lesson-card center">
+            <div class="tag-pill">CSS Intro</div>
+            <h1 class="hero-title">HTML-д <span class="accent">өнгө, хэлбэр, стиль</span> нэмдэг нь CSS</h1>
+            <p class="muted" style="font-size: 0.62em">Өнөөдөр бид CSS гэж юу болох, яагаад хэрэгтэйг, хамгийн түгээмэл property болон selector-уудыг сурна.</p>
+            <div class="chip-row" style="justify-content: center">
+              <div class="chip">color</div>
+              <div class="chip">font</div>
+              <div class="chip">box model</div>
+              <div class="chip">display</div>
+              <div class="chip">selectors</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <div class="lesson-card">
+              <div class="tag-pill">CSS гэж юу вэ?</div>
+              <h3>CSS = Cascading Style Sheets</h3>
+              <ul class="rule-list">
+                <li>🎨 HTML дээрх элементүүд хэрхэн харагдахыг шийддэг.</li>
+                <li>🧱 HTML нь бүтэц, CSS нь дизайн ба байрлал.</li>
+                <li>📱 Нэг stylesheet-ээр олон хуудсыг ижил стильтэй болгодог.</li>
+              </ul>
+            </div>
+            <div class="browser-card">
+              <div class="browser-top">
+                <span class="dot" style="background: #ff6b6b"></span>
+                <span class="dot" style="background: #ffd166"></span>
+                <span class="dot" style="background: #06d6a0"></span>
+              </div>
+              <div class="browser-body">
+                <div class="demo-box">
+                  <h3 style="margin-top: 0">My First Card</h3>
+                  <p style="font-size: 0.7em; line-height: 1.5">CSS байхгүй бол энэ хэсэг ердөө л энгийн текст харагдана. CSS нэмэхэд өнгө, зай, хүрээ, булан бүгд өөрчлөгдөнө.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <div class="lesson-card">
+              <div class="tag-pill">Яагаад үүссэн бэ?</div>
+              <h3>HTML ба дизайны ажлыг салгахын тулд</h3>
+              <ul class="rule-list">
+                <li>🕰️ Эхэндээ HTML дотор өнгө, хэмжээ, font-ыг бүгдийг нь холиод бичдэг байсан.</li>
+                <li>😵 Код урт, замбараагүй болж засварлахад хэцүү байсан.</li>
+                <li>✨ CSS гарч ирснээр дизайн тусдаа файлд орж, код цэвэрхэн болсон.</li>
+              </ul>
+            </div>
+            <pre><code class="hljs html" data-trim data-line-numbers>
+<!-- Хуучны замбараагүй арга -->
+<h1 style="color:red; font-size:40px;">
+  Сайн уу
+</h1>
+
+<!-- Илүү зөв бүтэц -->
+<h1 class="title">Сайн уу</h1>
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">CSS бичих 3 арга</div>
+            <div class="card-grid three" style="margin-top: 12px">
+              <div class="mini-card">
+                <h4 style="color: var(--mint)">Inline</h4>
+                <p>HTML tag дотор шууд <code>style=""</code> бичнэ. Түр зуурын жижиг өөрчлөлтөд ашиглаж болно.</p>
+              </div>
+              <div class="mini-card">
+                <h4 style="color: var(--sky)">Internal</h4>
+                <p>HTML файлын <code>&lt;head&gt;</code> дотор <code>&lt;style&gt;</code> ашиглана. Нэг хуудсанд тохиромжтой.</p>
+              </div>
+              <div class="mini-card">
+                <h4 style="color: var(--peach)">External</h4>
+                <p>Тусдаа <code>.css</code> файл үүсгээд холбоно. Ихэнх төсөл дээр хамгийн зөв арга.</p>
+              </div>
+            </div>
+            <div class="two-col equal" style="margin-top: 18px">
+              <pre><code class="hljs html" data-trim data-line-numbers>
+<h1 style="color: tomato;">Inline</h1>
+
+<style>
+  h1 { color: royalblue; }
+</style>
+              </code></pre>
+              <pre><code class="hljs html" data-trim data-line-numbers>
+<link rel="stylesheet" href="style.css" />
+
+/* style.css */
+h1 {
+  color: seagreen;
+}
+              </code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <div class="lesson-card compact">
+              <div class="tag-pill">Text Style</div>
+              <h3><code>color</code> ба <code>font</code></h3>
+              <div class="color-swatches">
+                <div class="swatch" style="background: #ffadad">tomato</div>
+                <div class="swatch" style="background: #caffbf">seagreen</div>
+                <div class="swatch" style="background: #a0c4ff">royalblue</div>
+              </div>
+              <div class="font-sample" style="font-size: 0.52em">
+                <span style="font-size: 1.4em">font-size</span> текстийн хэмжээг өөрчилнө.
+              </div>
+              <div class="font-sample" style="font-family: Georgia, serif; font-size: 0.52em">
+                <span style="font-family: Georgia, serif">font-family</span> үсгийн загварыг сонгоно.
+              </div>
+              <div class="font-sample" style="font-weight: 700; font-size: 0.52em">
+                <span style="font-weight: 700">font-weight</span> нь нимгэн эсвэл бүдүүн болгоно.
+              </div>
+            </div>
+            <pre><code class="hljs css" data-trim data-line-numbers>
+h1 {
+  color: royalblue;
+  font-size: 40px;
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <pre><code class="hljs css" data-trim data-line-numbers>
+.card {
+  width: 320px;
+  height: 180px;
+  background-color: #dff8ff;
+}
+            </code></pre>
+            <div class="lesson-card">
+              <div class="tag-pill">Size & Background</div>
+              <h3><code>width</code>, <code>height</code>, <code>background-color</code></h3>
+              <ul class="rule-list">
+                <li><code>width</code> элемент хэр өргөн байхыг тогтооно.</li>
+                <li><code>height</code> элемент хэр өндөр байхыг тогтооно.</li>
+                <li><code>background-color</code> арын өнгийг будна.</li>
+              </ul>
+              <div style="width: 320px; height: 160px; background: #dff8ff; color: #17304d; border-radius: 24px; padding: 18px; margin-top: 14px">
+                Энэ box-ийн өргөн, өндөр, арын өнгө CSS-ээр тохируулагдсан.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <div class="lesson-card">
+              <div class="tag-pill">Box Model</div>
+              <h3><code>padding</code>, <code>margin</code>, <code>border</code>, <code>border-radius</code></h3>
+              <ul class="rule-list">
+                <li><code>padding</code>: content-оос дотогш зай.</li>
+                <li><code>margin</code>: гаднах элементүүдээс зай.</li>
+                <li><code>border</code>: хүрээ шугам.</li>
+                <li><code>border-radius</code>: буланг дугуйруулна.</li>
+              </ul>
+              <div class="box-model">
+                <div class="box-margin">
+                  margin
+                  <div class="box-border">
+                    border
+                    <div class="box-padding">
+                      padding
+                      <div class="box-content">content</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <pre><code class="hljs css" data-trim data-line-numbers>
+.box {
+  margin: 24px;
+  padding: 20px;
+  border: 3px solid #54d2ff;
+  border-radius: 18px;
+}
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <pre><code class="hljs css" data-trim data-line-numbers>
+h2 {
+  text-align: center;
+}
+            </code></pre>
+            <div class="lesson-card">
+              <div class="tag-pill">Text Align</div>
+              <h3><code>text-align</code></h3>
+              <div class="browser-card" style="margin-top: 16px">
+                <div class="browser-body">
+                  <h3 style="margin-top: 0; text-align: left">left</h3>
+                  <h3 style="text-align: center">center</h3>
+                  <h3 style="text-align: right; margin-bottom: 0">right</h3>
+                </div>
+              </div>
+              <p class="muted" style="font-size: 0.5em; margin-top: 14px">Текстийг зүүн, төв, баруун талд байрлуулж болно.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Display</div>
+            <div class="two-col equal" style="margin-top: 10px">
+              <div class="property-card">
+                <h4 style="color: var(--mint)"><code>display: block</code></h4>
+                <p>Шинэ мөр эзэлдэг. Ихэнхдээ <code>div</code>, <code>p</code>, <code>h1</code> зэрэг нь block байдаг.</p>
+                <div class="block-demo" style="margin-top: 14px">
+                  <div>Block 1</div>
+                  <div>Block 2</div>
+                </div>
+              </div>
+              <div class="property-card">
+                <h4 style="color: var(--sky)"><code>display: inline</code></h4>
+                <p>Зөвхөн хэрэгтэй хэмжээний зай эзэлнэ. Нэг мөрөнд зэрэгцэж харагдана.</p>
+                <div class="inline-demo" style="margin-top: 14px">
+                  <span>Inline 1</span>
+                  <span>Inline 2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <div class="lesson-card">
+              <div class="tag-pill">CSS Selectors</div>
+              <h3>Ямар HTML element-ийг сонгох вэ?</h3>
+              <div class="selector-list">
+                <p><code>p</code> → бүх paragraph</p>
+                <p><code>.card</code> → class нь <code>card</code> элемент</p>
+                <p><code>#title</code> → id нь <code>title</code> элемент</p>
+                <p><code>*</code> → бүх элемент</p>
+              </div>
+              <div class="chip-row">
+                <div class="chip"><code>h1</code> = tag selector</div>
+                <div class="chip"><code>.btn</code> = class selector</div>
+                <div class="chip"><code>#logo</code> = id selector</div>
+              </div>
+            </div>
+            <pre><code class="hljs css" data-trim data-line-numbers>
+p {
+  color: #ffffff;
+}
+
+.card {
+  background-color: #17304d;
+}
+
+#title {
+  text-align: center;
+}
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Дүгнэлт</div>
+            <h3>Өнөөдөр юу сурсан бэ?</h3>
+            <div class="card-grid three" style="margin-top: 14px">
+              <div class="mini-card">
+                <h4 style="color: var(--mint)">CSS-ийн үүрэг</h4>
+                <p>HTML-ийн харагдах байдал, layout, өнгө, үсгийг удирдана.</p>
+              </div>
+              <div class="mini-card">
+                <h4 style="color: var(--sky)">Чухал property</h4>
+                <p><code>color</code>, <code>font</code>, <code>width</code>, <code>height</code>, <code>padding</code>, <code>margin</code>.</p>
+              </div>
+              <div class="mini-card">
+                <h4 style="color: var(--peach)">Сонголт хийх</h4>
+                <p>Selector ашиглаад яг аль element-д style өгөхөө шийддэг.</p>
+              </div>
+            </div>
+            <p class="muted" style="font-size: 0.56em; margin-top: 18px">Дараагийн алхам: өөрийн HTML дээр эдгээр property-уудыг туршиж үзээд жижиг card эсвэл profile block хийж үзээрэй.</p>
+          </div>
+        </section>
+
+        <section class="center">
+          <div class="lesson-card compact">
+            <div class="tag-pill">Practice Time</div>
+            <h2 style="margin-bottom: 0.1em">HTML дээрээ CSS нэмээд өөрчилж үзье</h2>
+            <p class="muted" style="font-size: 0.52em">Өнгө, font, хэмжээ, зай, хүрээ, selector-уудаа ашиглаад доорх жишээ шиг илүү цэвэрхэн харагдуулаарай.</p>
+            <img class="practice-shot" src="./images/css-practice.png" alt="CSS practice example" />
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a href="/">
+      <img src="../logo-white.svg" width="200" style="position: absolute; top: 10px; left: 10px" alt="Pinecone Academy" />
+    </a>
+
+    <script src="../configs/dist/reveal.js"></script>
+    <script src="../configs/plugin/notes/notes.js"></script>
+    <script src="../configs/plugin/markdown/markdown.js"></script>
+    <script src="../configs/plugin/highlight/highlight.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

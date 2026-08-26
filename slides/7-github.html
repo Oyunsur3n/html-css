@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>GitHub Basics</title>
+
+    <link rel="stylesheet" href="../configs/dist/reset.css" />
+    <link rel="stylesheet" href="../configs/dist/reveal.css" />
+    <link rel="stylesheet" href="../configs/dist/theme/black.css" />
+    <link rel="stylesheet" href="../configs/plugin/highlight/monokai.css" />
+    <style>
+      :root {
+        --bg-1: #08131f;
+        --bg-2: #123554;
+        --panel: rgba(7, 19, 32, 0.9);
+        --panel-soft: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f7fbff;
+        --muted: #bfd3e0;
+        --sky: #72d4ff;
+        --mint: #90f3c8;
+        --yellow: #ffe27f;
+        --peach: #ffbe92;
+        --rose: #ff8ea1;
+        --ink: #17304d;
+      }
+
+      .reveal {
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(114, 212, 255, 0.17), transparent 22%), radial-gradient(circle at bottom right, rgba(144, 243, 200, 0.15), transparent 24%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      }
+
+      .reveal .slides section,
+      .reveal .slides section section {
+        text-align: left;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        text-transform: none;
+        letter-spacing: -0.03em;
+      }
+
+      .reveal pre {
+        width: 100%;
+        margin: 0;
+        border-radius: 18px;
+        box-shadow: none;
+      }
+
+      .reveal pre code {
+        max-height: 220px;
+        padding: 12px !important;
+        font-size: 0.56em !important;
+        line-height: 1.42;
+      }
+
+      .lesson-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 22px 24px;
+        box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
+      }
+
+      .tag-pill {
+        display: inline-block;
+        color: var(--sky);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        padding: 7px 12px;
+        font-size: 0.42em !important;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: 64px !important;
+        line-height: 1.03;
+        margin-bottom: 0.14em;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .accent {
+        color: var(--mint);
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .two-col.hero {
+        grid-template-columns: 1.02fr 0.98fr;
+        align-items: center;
+      }
+
+      .three-col {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .card,
+      .mini-card,
+      .demo-card,
+      .step-card,
+      .term-card {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 14px 16px;
+      }
+
+      .card h3,
+      .mini-card h3,
+      .demo-card h3,
+      .step-card h3,
+      .term-card h3 {
+        margin: 0 0 8px;
+        font-size: 0.58em !important;
+      }
+
+      .card p,
+      .mini-card p,
+      .demo-card p,
+      .step-card p,
+      .term-card p,
+      .rule-list li,
+      .tiny-list li {
+        margin: 0;
+        font-size: 0.43em !important;
+        line-height: 1.42;
+      }
+
+      .rule-list,
+      .tiny-list {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0 0;
+      }
+
+      .rule-list li + li,
+      .tiny-list li + li {
+        margin-top: 6px;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .chip {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 0.39em !important;
+      }
+
+      .browser-card {
+        background: #f7fbff;
+        color: var(--ink);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.22);
+      }
+
+      .browser-top {
+        background: #dbe9f7;
+        padding: 10px 14px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .browser-body {
+        padding: 18px;
+      }
+
+      .sync-scene {
+        border-radius: 18px;
+        background: linear-gradient(180deg, #eef8ff, #d9efff);
+        padding: 18px;
+      }
+
+      .flow-row {
+        display: grid;
+        grid-template-columns: 1fr 56px 1fr 56px 1fr;
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+      }
+
+      .place-card {
+        min-height: 132px;
+        background: white;
+        border-radius: 20px;
+        border: 2px solid rgba(23, 48, 77, 0.1);
+        padding: 14px;
+        box-shadow: 0 12px 24px rgba(23, 48, 77, 0.08);
+      }
+
+      .place-card h4 {
+        margin: 0 0 8px;
+        font-size: 0.48em !important;
+        color: #17304d;
+      }
+
+      .place-card p {
+        margin: 0;
+        font-size: 0.34em !important;
+        line-height: 1.4;
+        color: #496783;
+      }
+
+      .place-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.36em !important;
+        font-weight: 800;
+        color: #17304d;
+        margin-bottom: 10px;
+      }
+
+      .arrow-box {
+        color: #178fd5;
+        text-align: center;
+        font-size: 14px !important;
+        font-weight: 800;
+      }
+
+      .step-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .step-no {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(114, 212, 255, 0.16);
+        color: var(--sky);
+        font-size: 0.42em;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+
+      .cmd-pill {
+        display: inline-block;
+        margin-top: 10px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.26);
+        padding: 7px 10px;
+        font-size: 0.38em;
+        color: var(--yellow);
+      }
+
+      .save-flow {
+        display: grid;
+        grid-template-columns: 1fr 52px 1fr 52px 1fr;
+        gap: 7px;
+        align-items: center;
+        margin-top: 14px;
+      }
+
+      .save-box {
+        min-height: 150px;
+        border-radius: 20px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .save-box h4 {
+        margin: 0 0 8px;
+        font-size: 0.48em;
+      }
+
+      .save-box p {
+        margin: 0;
+        font-size: 0.35em;
+        line-height: 1.42;
+      }
+
+      .terminal-card {
+        background: #09131f;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .terminal-top {
+        background: #182635;
+        padding: 10px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .terminal-title {
+        font-size: 0.35em;
+        color: #a9bfd1;
+      }
+
+      .terminal-body {
+        padding: 16px;
+      }
+
+      .terminal-line {
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.38em;
+        line-height: 1.6;
+        color: #def2ff;
+      }
+
+      .terminal-line .prompt {
+        color: var(--mint);
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .timeline-card {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 14px 16px;
+      }
+
+      .timeline-card h4 {
+        margin: 0 0 10px;
+        font-size: 0.5em;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+
+      .timeline-item + .timeline-item {
+        margin-top: 10px;
+      }
+
+      .timeline-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.38em;
+        font-weight: 800;
+        background: rgba(144, 243, 200, 0.16);
+        color: var(--mint);
+      }
+
+      .timeline-copy strong {
+        display: block;
+        font-size: 0.39em;
+        margin-bottom: 4px;
+      }
+
+      .timeline-copy span {
+        display: block;
+        font-size: 0.33em;
+        line-height: 1.38;
+        color: var(--muted);
+      }
+
+      .term-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .term-card {
+        min-height: 132px;
+      }
+
+      .term-word {
+        font-size: 0.38em;
+        color: var(--yellow);
+        margin-bottom: 8px;
+        display: inline-block;
+      }
+
+      .branch-scene {
+        min-height: 270px;
+        border-radius: 20px;
+        background: linear-gradient(180deg, #edf8ff, #dbefff);
+        padding: 16px;
+      }
+
+      .branch-lanes {
+        display: grid;
+        gap: 16px;
+        margin-top: 14px;
+      }
+
+      .lane {
+        position: relative;
+        min-height: 74px;
+        background: white;
+        border-radius: 18px;
+        padding: 12px 14px;
+        border: 2px solid rgba(23, 48, 77, 0.09);
+      }
+
+      .lane::after {
+        content: "";
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        top: 50%;
+        height: 4px;
+        margin-top: -2px;
+        background: linear-gradient(90deg, #72d4ff, #90f3c8);
+        border-radius: 999px;
+      }
+
+      .lane-label {
+        position: relative;
+        z-index: 1;
+        display: inline-block;
+        background: #17304d;
+        color: white;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 0.35em;
+        margin-bottom: 10px;
+      }
+
+      .commit-row {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        gap: 28px;
+        align-items: center;
+        padding-left: 12px;
+      }
+
+      .commit-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #178fd5;
+        border: 4px solid white;
+        box-shadow: 0 0 0 3px rgba(23, 143, 213, 0.14);
+      }
+
+      .commit-dot.feature {
+        background: #22b47b;
+        box-shadow: 0 0 0 3px rgba(34, 180, 123, 0.16);
+      }
+
+      .merge-note {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(23, 143, 213, 0.12);
+        color: #27506e;
+        font-size: 0.34em;
+        line-height: 1.38;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .stack-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .stack-item {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 12px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+      }
+
+      .stack-item strong {
+        font-size: 0.36em;
+        color: var(--sky);
+      }
+
+      .stack-item span {
+        font-size: 0.34em;
+        color: var(--muted);
+        line-height: 1.38;
+      }
+
+      .center {
+        text-align: center !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">GitHub Basics</div>
+            <h1 class="hero-title">GitHub = кодоо <span class="accent">хадгалах</span>, <span class="accent">илгээх</span>, дахин <span class="accent">авах</span></h1>
+            <p class="muted" style="font-size: 0.53em; line-height: 1.45">
+              Git бол өөрчлөлтөө тэмдэглэж хадгалдаг систем. GitHub бол тэр хадгалалтаа онлайнаар байршуулж, өөр газраас авах, багтайгаа ажиллахад тусалдаг газар.
+            </p>
+            <div class="hero">
+              <div class="chip-row">
+
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #ff7b7b"></span>
+                  <span class="dot" style="background: #ffd86b"></span>
+                  <span class="dot" style="background: #7be495"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="sync-scene">
+                    <div style="font-size: 0.46em; font-weight: 800; color: #17304d">Нэг project хаагуур явдаг вэ?</div>
+                    <div class="flow-row">
+                      <div class="place-card">
+                        <div class="place-icon" style="background: #e9f6ff">PC</div>
+                        <h4>Таны folder</h4>
+                        <p>Кодоо бичиж, өөрчилж байгаа газар</p>
+                      </div>
+                      <div class="arrow-box">save -&gt;</div>
+                      <div class="place-card">
+                        <div class="place-icon" style="background: #effbf5">Git</div>
+                        <h4>Git түүх</h4>
+                        <p>Өөрчлөлт бүрийг алхам алхмаар хадгална</p>
+                      </div>
+                      <div class="arrow-box">push-></div>
+                      <div class="place-card">
+                        <div class="place-icon" style="background: #fff5e9">Web</div>
+                        <h4>GitHub</h4>
+                        <p>Онлайн backup, team share, өөр device дээр авах</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">1. Хамгийн Анхны Тохиргоо</div>
+            <h2 style="font-size: 50px !important;">Нэг удаа ойлгоход хангалттай</h2>
+            <div class="step-row">
+              <div class="step-card">
+                <div class="step-no">1</div>
+                <h3 style="color: var(--sky)">Git суусан эсэх</h3>
+                <p>Компьютер дээр Git ажиллаж байгааг шалгана.</p>
+                <div class="cmd-pill">git --version</div>
+              </div>
+              <div class="step-card">
+                <div class="step-no">2</div>
+                <h3 style="color: var(--mint)">Нэрээ тохируулна</h3>
+                <p>Хэн хадгалсан нь commit бүр дээр харагдана.</p>
+                <div class="cmd-pill">git config --global user.name "Github Name"</div>
+              </div>
+              <div class="step-card">
+                <div class="step-no">3</div>
+                <h3 style="color: var(--yellow)">Email-ээ тохируулна</h3>
+                <p>GitHub account-тай холбоход хэрэг болно.</p>
+                <div class="cmd-pill">git config --global user.email "you@mail.com"</div>
+              </div>
+              <div class="step-card">
+                <div class="step-no">4</div>
+                <h3 style="color: var(--peach)">GitHub repo бэлдэнэ</h3>
+                <p>GitHub дээр шинэ repository үүсгэнэ. Энэ нь таны online project home.</p>
+                <div class="cmd-pill">New repository</div>
+              </div>
+            </div>
+
+            <div class="mini-grid">
+              <div class="card">
+                <h3 style="color: var(--rose)">`git init` гэж юу вэ?</h3>
+                <p>Одоогийн folder-ийг “энэ project-ийн өөрчлөлтийг хянаж эхэлье” гэж Git-д танилцуулж байгаа команд.</p>
+                <pre style="margin-top: 12px"><code class="hljs bash" data-trim>
+git init
+                </code></pre>
+              </div>
+              <div class="card">
+                <h3 style="color: var(--sky)">`remote` гэж юу вэ?</h3>
+                <p>Таны local project ямар GitHub repo-тай холбогдсон бэ гэдгийг зааж өгдөг “хаяг”.</p>
+                <pre style="margin-top: 12px"><code class="hljs bash" data-trim>
+git remote add origin https://github.com/name/project.git
+                </code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">2. Өөрчлөлтөө Хадгалах Урсгал</div>
+            <h2 style="font-size: 50px !important;">Code бичсэний дараа хийх 3 үндсэн алхам</h2>
+            <div class="save-flow">
+              <div class="save-box">
+                <h4 style="color: var(--sky)">1. `git add`</h4>
+                <p>Ямар файлуудаа энэ удаагийн хадгалалтанд оруулах вэ гэдгээ сонгоно.</p>
+                <div class="cmd-pill">git add .</div>
+              </div>
+              <div class="arrow-box">then -&gt;</div>
+              <div class="save-box">
+                <h4 style="color: var(--mint)">2. `git commit`</h4>
+                <p>“Яг ийм өөрчлөлт хийлээ” гэж нэг зураг дарж байгаа мэт хадгална.</p>
+                <div class="cmd-pill">git commit -m "navbar add"</div>
+              </div>
+              <div class="arrow-box">then -&gt;</div>
+              <div class="save-box">
+                <h4 style="color: var(--yellow)">3. `git push`</h4>
+                <p>Local дээр хадгалснаа GitHub руу илгээж backup хийнэ.</p>
+                <div class="cmd-pill">git push origin main</div>
+              </div>
+            </div>
+
+            <div class="two-col" style="margin-top: 16px">
+              <div class="card">
+                <h3 style="color: var(--peach)">Амьдрал дээр бол</h3>
+                <ul class="rule-list">
+                  <li>`add` = энэ удаад ямар зүйлсээ явуулах гэж байгаагаа бэлдэх</li>
+                  <li>`commit` = багцлаад “юу хийснээ” нэртэй хадгалах</li>
+                  <li>`push` = GitHub руу илгээх</li>
+                </ul>
+              </div>
+              <div class="terminal-card">
+                <div class="terminal-top">
+                  <div style="display: flex; gap: 8px">
+                    <span class="dot" style="background: #ff7b7b"></span>
+                    <span class="dot" style="background: #ffd86b"></span>
+                    <span class="dot" style="background: #7be495"></span>
+                  </div>
+                  <div class="terminal-title">terminal</div>
+                </div>
+                <div class="terminal-body">
+                  <div class="terminal-line"><span class="prompt">$</span> git add .</div>
+                  <div class="terminal-line"><span class="prompt">$</span> git commit -m "login page done"</div>
+                  <div class="terminal-line"><span class="prompt">$</span> git push origin main</div>
+                  <div class="terminal-line" style="color: #8db3cc; margin-top: 10px">Local дээр байсан өөрчлөлт GitHub руу очлоо.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">3. Анх Удаа GitHub-тай Холбох</div>
+            <h2 style="font-size: 50px;">Шинээр эхэлсэн local project-оо GitHub руу гаргах</h2>
+            <div class="two-col">
+              <div class="card">
+                <h3 style="color: var(--mint)">Энгийн дараалал</h3>
+                <pre><code class="hljs bash" data-trim data-line-numbers>
+git init
+git add .
+git commit -m "first commit"
+git remote add origin https://github.com/name/project.git
+git branch -M main
+git push -u origin main
+                </code></pre>
+              </div>
+
+              <div class="demo-card">
+                <h3 style="color: var(--sky)">Юу болж байгаа вэ?</h3>
+                <ul class="rule-list">
+                  <li>`git init` = энэ folder-ийг Git project болгов</li>
+                  <li>`git add .` = бүх өөрчлөлтөө бэлдэв</li>
+                  <li>`git commit` = анхны snapshot үүсгэв</li>
+                  <li>`remote add origin ...` = GitHub хаягтай холбов</li>
+                  <li>`branch -M main` = үндсэн замын нэрийг `main` болгов</li>
+                  <li>`push -u origin main` = GitHub руу анх удаа илгээж, цаашдаа энэ замыг default болголоо</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">4. Кодоо Өөр Газар Авах</div>
+            <h2 style="font-size: 50px;">Анх удаа авах ба дараа нь шинэчлэх хоёр өөр</h2>
+            <div class="timeline">
+              <div class="timeline-card">
+                <h4 style="color: var(--yellow)">Анх удаа project авах</h4>
+                <div class="timeline-item">
+                  <div class="timeline-badge">1</div>
+                  <div class="timeline-copy">
+                    <strong>`git clone`</strong>
+                    <span>GitHub дээр байгаа бүх project-ийг folder-той нь шууд татаж авна.</span>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-badge">2</div>
+                  <div class="timeline-copy">
+                    <strong>Remote автоматаар холбогдоно</strong>
+                    <span>Дахиж `remote add` хийх шаардлагагүй. `origin` аль хэдийн бэлэн байна.</span>
+                  </div>
+                </div>
+                <pre style="margin-top: 12px"><code class="hljs bash" data-trim>
+git clone https://github.com/name/project.git
+                </code></pre>
+              </div>
+
+              <div class="timeline-card">
+                <h4 style="color: var(--sky)">Дараа дараагийн удаа авах</h4>
+                <div class="timeline-item">
+                  <div class="timeline-badge">1</div>
+                  <div class="timeline-copy">
+                    <strong>`git pull`</strong>
+                    <span>Татаж авсан project дотроо орсон үед GitHub дээрх хамгийн сүүлийн өөрчлөлтийг авчирна.</span>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-badge">2</div>
+                  <div class="timeline-copy">
+                    <strong>Нэг л project дотор ажиллана</strong>
+                    <span>Дахиад `clone` хийдэггүй. Тэр folder дотроо `pull` хийнэ.</span>
+                  </div>
+                </div>
+                <pre style="margin-top: 12px"><code class="hljs bash" data-trim>
+git pull origin main
+                </code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">5. Гол Үгсийг Амархан Ойлгоё</div>
+            <h2 style="font-size: 50px;">Техникийн нэрнүүдийг энгийнээр</h2>
+            <div class="term-grid">
+              <div class="term-card">
+                <span class="term-word">`repository` / repo</span>
+                <p>Таны project-ийн гэр. Файл, өөрчлөлтийн түүх, branch бүгд энд байна.</p>
+              </div>
+              <div class="term-card">
+                <span class="term-word">`branch`</span>
+                <p>Үндсэн кодоо эвдэхгүйгээр тусдаа зам дээр туршиж ажиллах хэсэг.</p>
+              </div>
+              <div class="term-card">
+                <span class="term-word">`origin`</span>
+                <p>Тухайн project-ийн GitHub хаягийг Git дотор товч нэрээр дуудсан нь.</p>
+              </div>
+              <div class="term-card">
+                <span class="term-word">`pull`</span>
+                <p>GitHub дээрх шинэ өөрчлөлтүүдийг өөрийн computer руу авчрах.</p>
+              </div>
+              <div class="term-card">
+                <span class="term-word">`push`</span>
+                <p>Өөрийн computer дээр хадгалсан зүйлээ GitHub руу явуулах.</p>
+              </div>
+              <div class="term-card">
+                <span class="term-word">`commit`</span>
+                <p>“Энэ өөрчлөлт бол нэг логик алхам” гэж нэр өгөөд хадгалсан түүх.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">6. `branch` Яагаад Хэрэгтэй Вэ?</div>
+            <h2 style="font-size: 50px;">Тусдаа зам дээр ажиллаад, дараа нь нэгтгэнэ</h2>
+            <div class="two-col">
+              <div class="card">
+                <h3 style="color: var(--mint)">Жишээ</h3>
+                <ul class="rule-list">
+                  <li>`main` = одоо ажиллаж байгаа үндсэн код</li>
+                  <li>`login-page` branch = login хэсгээ туршиж хийж байгаа тусдаа зам</li>
+                  <li>Дуусаад шалгасны дараа үндсэн замдаа буцааж нэгтгэнэ</li>
+                </ul>
+                <pre style="margin-top: 12px"><code class="hljs bash" data-trim>
+git branch login-page
+git checkout login-page
+                </code></pre>
+              </div>
+
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #ff7b7b"></span>
+                  <span class="dot" style="background: #ffd86b"></span>
+                  <span class="dot" style="background: #7be495"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="branch-scene">
+                    <div style="font-size: 0.46em; font-weight: 800; color: #17304d">Зам салгаж ажиллах</div>
+                    <div class="branch-lanes">
+                      <div class="lane">
+                        <div class="lane-label">main</div>
+                        <div class="commit-row">
+                          <div class="commit-dot"></div>
+                          <div class="commit-dot"></div>
+                          <div class="commit-dot"></div>
+                        </div>
+                      </div>
+                      <div class="lane">
+                        <div class="lane-label" style="background: #1d7f57">login-page</div>
+                        <div class="commit-row">
+                          <div class="commit-dot"></div>
+                          <div class="commit-dot feature"></div>
+                          <div class="commit-dot feature"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="merge-note">Шинэ feature-ээ эхлээд тусдаа хийвэл алдаа гарсан ч үндсэн кодоо эвдэхгүй.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">7. Хамгийн Их Ашиглагдах Командууд</div>
+            <h2 style="font-size: 50px;">Нэг хараад тогтоох cheat sheet</h2>
+            <div class="summary-grid">
+              <div class="card">
+                <div class="stack-list">
+                  <div class="stack-item">
+                    <strong>`git init`</strong>
+                    <span>Folder-оо Git project болгоно</span>
+                  </div>
+                  <div class="stack-item">
+                    <strong>`git add .`</strong>
+                    <span>Өөрчлөлтөө бэлдэнэ</span>
+                  </div>
+                  <div class="stack-item">
+                    <strong>`git commit -m ""`</strong>
+                    <span>Нэр өгөөд хадгална</span>
+                  </div>
+                  <div class="stack-item">
+                    <strong>`git push origin main`</strong>
+                    <span>GitHub руу явуулна</span>
+                  </div>
+                  <div class="stack-item">
+                    <strong>`git clone URL`</strong>
+                    <span>Project-ийг анх удаа татаж авна</span>
+                  </div>
+                  <div class="stack-item">
+                    <strong>`git pull origin main`</strong>
+                    <span>Сүүлийн өөрчлөлтөө авна</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="color: var(--yellow)">Санахад амархан</h3>
+                <ul class="tiny-list">
+                  <li>`init` = эхлүүлэх</li>
+                  <li>`add` = бэлдэх</li>
+                  <li>`commit` = хадгалах</li>
+                  <li>`push` = явуулах</li>
+                  <li>`clone` = анх удаа авах</li>
+                  <li>`pull` = дараа нь шинэчлэх</li>
+                  <li>`branch` = тусдаа зам гаргах</li>
+                  <li>`remote` = GitHub хаяг холбох</li>
+                </ul>
+                <div style="margin-top: 16px; padding: 12px 14px; border-radius: 16px; background: rgba(144, 243, 200, 0.1); font-size: 0.38em; line-height: 1.42">
+                  Ерөнхий урсгал нь: <strong>код бичнэ -&gt; add -&gt; commit -&gt; push</strong><br />
+                  Өөр computer дээр: <strong>анх clone</strong>, дараа нь <strong>pull</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="../configs/dist/reveal.js"></script>
+    <script src="../configs/plugin/markdown/markdown.js"></script>
+    <script src="../configs/plugin/highlight/highlight.js"></script>
+    <script src="../configs/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

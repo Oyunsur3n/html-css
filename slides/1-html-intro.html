@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>HTML Intro</title>
+
+    <link rel="stylesheet" href="../configs/dist/reset.css" />
+    <link rel="stylesheet" href="../configs/dist/reveal.css" />
+    <link rel="stylesheet" href="../configs/dist/theme/black.css" />
+    <link rel="stylesheet" href="../configs/plugin/highlight/monokai.css" />
+    <style>
+      :root {
+        --bg-1: #081221;
+        --bg-2: #12253f;
+        --panel: rgba(11, 23, 42, 0.88);
+        --panel-soft: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f5f7fb;
+        --muted: #b8c7db;
+        --cyan: #54d2ff;
+        --lime: #c7ff68;
+        --coral: #ff8b7b;
+        --yellow: #ffd86b;
+      }
+
+      .reveal {
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(84, 210, 255, 0.18), transparent 24%), radial-gradient(circle at bottom right, rgba(199, 255, 104, 0.18), transparent 20%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      }
+
+      .reveal .slides section,
+      .reveal .slides section section {
+        text-align: left;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        text-transform: none;
+        letter-spacing: -0.03em;
+      }
+
+      .hero-title {
+        font-size: 2.4em;
+        line-height: 1.05;
+        margin-bottom: 0.2em;
+      }
+
+      .accent {
+        color: var(--lime);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .chip-row,
+      .tag-row,
+      .card-grid {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .card-grid.horizontal {
+        flex-wrap: nowrap;
+        gap: 12px;
+      }
+
+      .chip,
+      .mini-card,
+      .tag-pill {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+
+      .chip {
+        padding: 10px 16px;
+        font-size: 0.48em;
+      }
+
+      .icebreaker-list {
+        list-style: none;
+        margin: 20px 0 0;
+        padding: 0;
+        font-size: 0.62em;
+        line-height: 1.65;
+      }
+
+      .icebreaker-list li {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .two-col.compact {
+        grid-template-columns: 1fr 0.95fr;
+        gap: 18px;
+      }
+
+      .lesson-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+      }
+
+      .mini-card {
+        padding: 16px 18px;
+        flex: 1 1 220px;
+      }
+
+      .mini-card.tight {
+        padding: 12px 14px;
+        font-size: 0.46em;
+        line-height: 1.35;
+      }
+
+      .lesson-card.compact {
+        padding: 22px;
+      }
+
+      .browser-card {
+        background: #f8fbff;
+        color: #13243f;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .browser-top {
+        background: #dbe9f9;
+        padding: 12px 16px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .browser-body {
+        padding: 22px;
+      }
+
+      .tag-pill {
+        display: inline-block;
+        color: var(--cyan);
+        padding: 8px 14px;
+        font-size: 0.5em;
+        margin-bottom: 12px;
+      }
+
+      .demo-list,
+      .rule-list {
+        font-size: 0.62em;
+        line-height: 1.6;
+      }
+
+      .rule-list {
+        list-style: none;
+        margin: 0;
+      }
+
+      .rule-list li {
+        margin-bottom: 10px;
+      }
+
+      .preview-image {
+        width: 100%;
+        max-height: 280px;
+        object-fit: contain;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .code-note {
+        font-size: 0.45em;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      .center {
+        text-align: center !important;
+      }
+
+      .practice-shot {
+        display: block;
+        margin: 10px auto 0;
+        /* width: 46%; */
+        height: 70vh;
+        object-fit: contain;
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.26);
+      }
+
+      .practice-slide .lesson-card {
+        padding: 16px;
+      }
+
+      .practice-slide h2 {
+        font-size: 1.08em !important;
+        margin-bottom: 0.08em !important;
+      }
+
+      .practice-slide .muted {
+        font-size: 0.45em !important;
+        margin-bottom: 0;
+      }
+
+      .practice-slide .tag-pill {
+        margin-bottom: 8px;
+      }
+
+      .reveal pre {
+        width: 100%;
+        margin: 0;
+        border-radius: 20px;
+        box-shadow: none;
+      }
+
+      .reveal pre code {
+        max-height: 360px;
+        padding: 16px !important;
+        font-size: 0.72em;
+        line-height: 1.45;
+      }
+
+      .compact-heading {
+        font-size: 1.15em;
+        line-height: 1.2;
+      }
+
+      .compact-code code {
+        font-size: 0.64em !important;
+      }
+
+      .structure-image {
+        width: 100%;
+        max-height: 360px;
+        object-fit: contain;
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        padding: 12px;
+      }
+
+      .structure-slide .tag-pill {
+        margin-bottom: 8px;
+      }
+
+      .structure-slide .card-grid {
+        margin-top: 12px !important;
+      }
+
+      .structure-slide .muted {
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 900px) {
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-title {
+          font-size: 1.9em;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Эхний Өдөр</div>
+            <h2 class="hero-title" style="font-size: 2em"><span class="accent">Танилцацгаая</span></h2>
+            <p class="muted" style="font-size: 0.64em">Код бичиж эхлэхээс өмнө бага зэрэг ярилцаад, нэгнийгээ илүү сайн мэддэг болъё.</p>
+            <ul class="icebreaker-list">
+              <li>🎮 Чөлөөт цагаараа хамгийн их юу хийдэг вэ?</li>
+              <li>📱 Одоогоор хамгийн дуртай тоглоом, апп эсвэл вэбсайт чинь юу вэ?</li>
+              <li>🚀 Хэрэв маргааш нэг шинэ чадвар шууд сурчих боломжтой бол юу сонгох вэ?</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">HTML Intro</div>
+            <h1 class="hero-title">HTML бол вэб хуудасны <span class="accent">араг яс</span></h1>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <div class="lesson-card">
+              <div class="tag-pill">Яагаад HTML?</div>
+              <h3>Вэбсайт барих эхний алхам</h3>
+              <ul class="rule-list" style="font-size: 0.62em">
+                <li>🌐 Бүх вэб хуудас HTML-ээс эхэлдэг.</li>
+                <li>🧱 HTML нь текст, зураг, товч, холбоосыг байрлуулна.</li>
+                <li>🎨 CSS өнгө үзэмж өгнө, ⚡ JavaScript хөдөлгөөн нэмнэ.</li>
+              </ul>
+            </div>
+            <div class="browser-card">
+              <div class="browser-top">
+                <span class="dot" style="background: #ff6b6b"></span>
+                <span class="dot" style="background: #ffd166"></span>
+                <span class="dot" style="background: #06d6a0"></span>
+              </div>
+              <div class="browser-body">
+                <h3 style="color: #13243f; margin-top: 0">Mini Site</h3>
+                <p style="font-size: 0.72em">HTML = бүтэц</p>
+                <div style="display: flex; gap: 10px; margin-top: 18px">
+                  <div style="height: 58px; flex: 1; background: #e5f4ff; border-radius: 16px"></div>
+                  <div style="height: 58px; flex: 1; background: #efffd8; border-radius: 16px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="structure-slide">
+          <div class="two-col compact">
+            <div class="lesson-card compact">
+              <div class="tag-pill">Үндсэн бүтэц</div>
+              <h3 class="compact-heading"><code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code></h3>
+              <p class="muted" style="font-size: 0.52em">HTML файлд юу харагдах, юу ард ажиллахыг эдгээр үндсэн tag-ууд ялгаж өгдөг.</p>
+              <div class="card-grid horizontal" style="margin-top: 18px">
+                <div class="mini-card tight"><b style="color: var(--cyan)">html</b><br /><span class="muted">Бүх хуудсыг багтаана</span></div>
+                <div class="mini-card tight"><b style="color: var(--yellow)">head</b><br /><span class="muted">Нуугдмал тохиргоо</span></div>
+                <div class="mini-card tight"><b style="color: var(--coral)">body</b><br /><span class="muted">Дэлгэцэн дээр харагдана</span></div>
+              </div>
+            </div>
+            <img class="structure-image" src="../images/html/html-structure.png" alt="HTML structure example" />
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <div class="lesson-card">
+              <div class="tag-pill">&lt;head&gt; tag</div>
+              <h3>Хуудсын арын тохиргооны хэсэг</h3>
+              <ul class="rule-list" style="font-size: 0.6em">
+                <li>🧠 Хэрэглэгч шууд харахгүй.</li>
+                <li>🏷️ <code>&lt;title&gt;</code> нь tab дээр гарч ирнэ.</li>
+                <li>📱 <code>meta</code> нь утсан дээр зөв харагдахад тусална.</li>
+              </ul>
+            </div>
+            <div class="browser-card">
+              <div class="browser-top">
+                <span class="dot" style="background: #ff6b6b"></span>
+                <span class="dot" style="background: #ffd166"></span>
+                <span class="dot" style="background: #06d6a0"></span>
+                <span style="margin-left: 10px; font-size: 0.55em">Миний анхны HTML хуудас</span>
+              </div>
+              <div class="browser-body">
+                <p style="font-size: 0.7em; margin: 0">Tab дээрх нэрийг <code>&lt;title&gt;</code> шийддэг.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <pre><code class="hljs html" data-trim data-line-numbers>
+<h1>Миний том гарчиг</h1>
+<h2>Дэд гарчиг</h2>
+<h3>Жижиг гарчиг</h3>
+            </code></pre>
+            <div class="lesson-card">
+              <div class="tag-pill">&lt;h1&gt; - &lt;h6&gt;</div>
+              <h3>Heading tag-ууд</h3>
+              <div class="browser-card" style="margin-top: 16px">
+                <div class="browser-body">
+                  <h1 style="font-size: 1.2em; color: #13243f; margin: 0">Миний том гарчиг</h1>
+                  <h2 style="font-size: 0.9em; color: #23456e; margin-top: 12px">Дэд гарчиг</h2>
+                  <h3 style="font-size: 0.75em; color: #43668d; margin-top: 12px">Жижиг гарчиг</h3>
+                </div>
+              </div>
+              <p class="code-note">Гарчиг нь агуулгыг шатлалтай, уншихад амар болгодог.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <div class="lesson-card">
+              <div class="tag-pill">&lt;p&gt; tag</div>
+              <h3>Paragraph буюу догол мөр</h3>
+              <p class="muted" style="font-size: 0.58em">Урт текст, танилцуулга, тайлбар зэргийг <code>&lt;p&gt;</code> дотор бичнэ.</p>
+              <div class="browser-card" style="margin-top: 18px">
+                <div class="browser-body">
+                  <p style="font-size: 0.72em; line-height: 1.6; margin: 0">Би HTML сурч байна. Вэбсайт доторх текстийг эмх цэгцтэй харуулахын тулд paragraph tag ашигладаг.</p>
+                </div>
+              </div>
+            </div>
+            <pre><code class="hljs html" data-trim data-line-numbers>
+<p>Би HTML сурч байна.</p>
+<p>Энэ бол миний хоёр дахь мөр.</p>
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <pre><code class="hljs html" data-trim data-line-numbers>
+<ol>
+  <li>HTML</li>
+  <li>CSS</li>
+</ol>
+
+<ul>
+  <li>Apple</li>
+  <li>Banana</li>
+</ul>
+            </code></pre>
+            <div class="lesson-card">
+              <div class="tag-pill">&lt;ol&gt;, &lt;ul&gt;, &lt;li&gt;</div>
+              <h3>Жагсаалтын tag-ууд</h3>
+              <div class="card-grid" style="margin-top: 14px">
+                <div class="mini-card">
+                  <b style="color: var(--yellow)">Ordered list</b>
+                  <ol class="demo-list" style="margin-top: 8px">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                  </ol>
+                </div>
+                <div class="mini-card">
+                  <b style="color: var(--cyan)">Unordered list</b>
+                  <ul class="demo-list" style="margin-top: 8px">
+                    <li>Apple</li>
+                    <li>Banana</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="code-note"><code>&lt;li&gt;</code> нь жагсаалтын нэг item гэсэн үг.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <div class="lesson-card">
+              <div class="tag-pill">&lt;div&gt;, &lt;span&gt;, &lt;br&gt;</div>
+              <h3>Текст ба хэсгийг ангилах tag-ууд</h3>
+              <ul class="rule-list" style="font-size: 0.58em">
+                <li>📦 <code>div</code> нь том хэсэг, блок үүсгэнэ.</li>
+                <li>✏️ <code>span</code> нь текстийн жижиг хэсгийг онцолно.</li>
+                <li>↩️ <code>br</code> нь шинэ мөр рүү шилжинэ.</li>
+              </ul>
+              <div class="browser-card" style="margin-top: 16px">
+                <div class="browser-body">
+                  <div style="background: #ebf6ff; padding: 16px; border-radius: 16px; font-size: 0.7em">
+                    Сайн уу?<br />
+                    Миний нэр <span style="color: #ff5d73; font-weight: 700">Номин</span>.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <pre><code class="hljs html" data-trim data-line-numbers>
+<div>
+  Сайн уу?<br />
+  Миний нэр <span>Номин</span>.
+</div>
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col compact">
+            <pre class="compact-code"><code class="hljs html" data-trim data-line-numbers>
+<img
+  src="../images/html-exercise-example.jpeg"
+  alt="HTML example"
+  width="360"
+/>
+            </code></pre>
+            <div class="lesson-card compact">
+              <div class="tag-pill">&lt;img&gt; tag</div>
+              <h3 class="compact-heading">Зураг оруулах</h3>
+              <p class="muted" style="font-size: 0.52em"><code>src</code> нь зургийн зам, <code>alt</code> нь зураг ачаалагдахгүй үед харагдах тайлбар.</p>
+              <img class="preview-image" src="./images/html-exercise-example.jpeg" alt="HTML exercise example" />
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <div class="lesson-card">
+              <div class="tag-pill">&lt;a&gt; tag</div>
+              <h3>Link буюу холбоос</h3>
+              <p class="muted" style="font-size: 0.58em">Хэрэглэгчийг өөр хуудас, сайт, эсвэл section рүү аваачна.</p>
+              <div class="browser-card" style="margin-top: 16px">
+                <div class="browser-body">
+                  <a href="#" style="display: inline-block; background: #e0f7ff; color: #0b5784; padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 0.7em"
+                    >Pinecone Academy руу орох</a
+                  >
+                </div>
+              </div>
+            </div>
+            <pre><code class="hljs html" data-trim data-line-numbers>
+<a href="https://pinecone.mn/">
+  Pinecone Academy
+</a>
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col">
+            <pre><code class="hljs html" data-trim data-line-numbers>
+<button>Дарж үз</button>
+            </code></pre>
+            <div class="lesson-card">
+              <div class="tag-pill">&lt;button&gt; tag</div>
+              <h3>Товчлуур</h3>
+              <p class="muted" style="font-size: 0.58em">Form илгээх, popup нээх, тоглоом эхлүүлэх гэх мэт үйлдэлд ашигладаг.</p>
+              <div class="browser-card" style="margin-top: 18px">
+                <div class="browser-body center">
+                  <button style="background: linear-gradient(135deg, #54d2ff, #88ffb7); border: 0; padding: 14px 24px; border-radius: 999px; color: #11314f; font-weight: 700; font-size: 0.68em">
+                    Дарж үз
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Код бичих дүрэм</div>
+            <h3>HTML бичихдээ үүнийг санаарай</h3>
+            <div class="two-col" style="margin-top: 18px">
+              <ul class="rule-list" style="font-size: 0.62em">
+                <li>✅ Ихэнх tag хаалттай байна: <code>&lt;p&gt;&lt;/p&gt;</code></li>
+                <li>✅ Дотор нь доторлуулж бичнэ: nesting</li>
+                <li>✅ Цэвэрхэн indent хийвэл код уншихад амар</li>
+                <li>✅ Жижиг үсгээр бичвэл хэвшилд нийцнэ</li>
+              </ul>
+              <pre><code class="hljs html" data-trim data-line-numbers>
+<div>
+  <h1>Миний page</h1>
+  <p>Цэвэрхэн код гоё харагддаг.</p>
+</div>
+              </code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="practice-slide">
+          <div class="lesson-card center compact">
+            <div class="tag-pill">Practice Time</div>
+
+            <img class="practice-shot" src="./images/html-practice.png" alt="HTML practice example" />
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a href="/">
+      <img src="../logo-white.svg" width="200" style="position: absolute; top: 10px; left: 10px" alt="Pinecone Academy" />
+    </a>
+
+    <script src="../configs/dist/reveal.js"></script>
+    <script src="../configs/plugin/notes/notes.js"></script>
+    <script src="../configs/plugin/markdown/markdown.js"></script>
+    <script src="../configs/plugin/highlight/highlight.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>CSS Hover, Shadow, Cursor, Box Sizing</title>
+
+    <link rel="stylesheet" href="../configs/dist/reset.css" />
+    <link rel="stylesheet" href="../configs/dist/reveal.css" />
+    <link rel="stylesheet" href="../configs/dist/theme/black.css" />
+    <link rel="stylesheet" href="../configs/plugin/highlight/monokai.css" />
+    <style>
+      :root {
+        --bg-1: #0d1b2a;
+        --bg-2: #18344f;
+        --panel: rgba(10, 22, 36, 0.9);
+        --panel-soft: rgba(255, 255, 255, 0.07);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f4fbff;
+        --muted: #bfd2e3;
+        --mint: #93f5cb;
+        --sky: #7ad8ff;
+        --peach: #ffbf97;
+        --yellow: #ffe27f;
+        --rose: #ff8ea1;
+      }
+
+      .reveal {
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(122, 216, 255, 0.16), transparent 24%), radial-gradient(circle at bottom right, rgba(147, 245, 203, 0.14), transparent 20%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      }
+
+      .reveal .slides section,
+      .reveal .slides section section {
+        text-align: left;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        text-transform: none;
+        letter-spacing: -0.03em;
+      }
+
+      .reveal pre {
+        width: 100%;
+        margin: 0;
+        border-radius: 18px;
+        box-shadow: none;
+      }
+
+      .reveal pre code {
+        max-height: 220px;
+        padding: 12px !important;
+        font-size: 0.56em;
+        line-height: 1.4;
+      }
+
+      .lesson-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 20px 22px;
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+      }
+
+      .compact {
+        padding: 18px 20px;
+      }
+
+      .tag-pill {
+        display: inline-block;
+        color: var(--sky);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        padding: 7px 12px;
+        font-size: 0.42em;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: 60px !important;
+        margin-bottom: 0.14em;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .card,
+      .mini-card,
+      .demo-card {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 14px 16px;
+      }
+
+      .card h3,
+      .mini-card h3,
+      .demo-card h3 {
+        margin: 0 0 8px;
+        font-size: 0.58em;
+      }
+
+      .card p,
+      .mini-card p,
+      .demo-card p,
+      .rule-list li {
+        margin: 0;
+        font-size: 0.44em;
+        line-height: 1.42;
+      }
+
+      .rule-list {
+        list-style: none;
+        margin: 10px 0 0;
+        padding: 0;
+      }
+
+      .rule-list li + li {
+        margin-top: 6px;
+      }
+
+      .browser-card {
+        background: #f8fbff;
+        color: #17304d;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .browser-top {
+        background: #dbe9f9;
+        padding: 10px 14px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .browser-body {
+        padding: 16px;
+      }
+
+      .hover-scene {
+        min-height: 220px;
+        border-radius: 18px;
+        background: linear-gradient(180deg, #edf8ff, #dff1ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .demo-button {
+        background: linear-gradient(135deg, #0f8fdc, #14b3a8);
+        color: white;
+        padding: 16px 28px;
+        border-radius: 18px;
+        border: 3px solid transparent;
+        font-size: 0.52em;
+        font-weight: 700;
+        box-shadow: 0 14px 24px rgba(15, 143, 220, 0.24);
+        transition: 0.25s ease;
+      }
+
+      .demo-button.hovered {
+        border-color: #ffe27f;
+        background: linear-gradient(135deg, #0d7fcc, #0fa79c);
+        box-shadow: 0 22px 30px rgba(20, 179, 168, 0.28);
+      }
+
+      .demo-label {
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        font-size: 0.38em;
+        color: #4f6d88;
+        font-weight: 700;
+      }
+
+      .shadow-row,
+      .cursor-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .text-shadow-demo {
+        min-height: 190px;
+        margin-top: 10px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #11263a, #1d4668);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 18px;
+      }
+
+      .text-shadow-sample {
+        font-size: 0.92em;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #f8fbff;
+      }
+
+      .text-shadow-soft {
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      }
+
+      .text-shadow-glow {
+        text-shadow:
+          0 0 10px rgba(122, 216, 255, 0.9),
+          0 0 22px rgba(122, 216, 255, 0.45);
+      }
+
+      .shadow-parts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .shadow-part {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px;
+      }
+
+      .shadow-part strong {
+        display: block;
+        font-size: 0.4em;
+        color: var(--sky);
+        margin-bottom: 4px;
+      }
+
+      .shadow-part span {
+        display: block;
+        font-size: 0.33em;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+
+      .shadow-box,
+      .cursor-box {
+        min-height: 95px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.42em;
+        font-weight: 700;
+      }
+
+      .shadow-box {
+        background: #f7fbff;
+        color: #17304d;
+      }
+
+      .cursor-box {
+        background: #eef7ff;
+        color: #21405c;
+        border: 2px dashed rgba(33, 64, 92, 0.16);
+      }
+
+      .cursor-default {
+        cursor: default;
+      }
+
+      .cursor-pointer {
+        cursor: pointer;
+      }
+
+      .cursor-text {
+        cursor: text;
+      }
+
+      .box-demo {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .box-image {
+        width: 100%;
+        max-height: 260px;
+        object-fit: contain;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 8px;
+      }
+
+      .size-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .size-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 12px;
+      }
+
+      .frame {
+        width: 180px;
+        height: 74px;
+        margin: 10px auto 8px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sample-box {
+        width: 120px;
+        padding: 12px;
+        border: 8px solid #68d2ff;
+        background: rgba(147, 245, 203, 0.26);
+        color: white;
+        text-align: center;
+        font-size: 0.36em;
+        font-weight: 700;
+      }
+
+      .content-box {
+        box-sizing: content-box;
+      }
+
+      .border-box {
+        box-sizing: border-box;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .chip {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 0.4em;
+      }
+
+      .center {
+        text-align: center !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">CSS Interaction Basics</div>
+            <h1 class="hero-title">`hover`, `shadow`, `cursor`, <br />`box-sizing`</h1>
+            <div class="intro-grid">
+              <div>
+                <p class="muted" style="font-size: 0.54em; line-height: 1.45">
+                  Хэрэглэгч дээр нь очиход юу өөрчлөгдөх, сүүдэр яаж нэмэх, cursor яаж харагдах, хайрцаг яг хэдэн px болохыг эдгээрээр удирдана.
+                </p>
+                <div class="chip-row">
+                  <div class="chip">`button:hover`</div>
+                  <div class="chip">`box-shadow`</div>
+                  <div class="chip">`cursor: pointer`</div>
+                  <div class="chip">`box-sizing: border-box`</div>
+                </div>
+              </div>
+
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #ff7b7b"></span>
+                  <span class="dot" style="background: #ffd86b"></span>
+                  <span class="dot" style="background: #7be495"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="hover-scene">
+                    <div class="demo-button">Энгийн төлөв</div>
+                    <div class="demo-button hovered" style="position: absolute; right: 26px; top: 34px">Hover төлөв</div>
+                    <div class="demo-label">mouse очиход style өөрчлөгдөнө</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">1. Hover</div>
+            <div class="two-col">
+              <div class="card">
+                <h3 style="color: var(--mint)">`hover` гэж юу вэ?</h3>
+                <p>Mouse element дээр очих мөчид түр style солино.</p>
+                <pre style="margin-top: 10px"><code class="hljs css" data-trim data-line-numbers>
+button:hover {
+  border: 3px solid #ffe27f;
+  background: #0fa79c;
+}
+                </code></pre>
+              </div>
+
+              <div class="demo-card">
+                <h3 style="color: var(--sky)">Харагдах өөрчлөлт</h3>
+                <div class="hover-scene" style="min-height: 200px; margin-top: 10px">
+                  <div class="demo-button">Before</div>
+                  <div class="demo-button hovered" style="position: absolute; right: 24px; top: 30px">After</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">2. Shadow</div>
+            <div class="two-col">
+              <div class="card">
+                <h3 style="color: var(--peach)">`box-shadow`</h3>
+                <p style="margin-bottom: 38px">Хайрцагийг өргөгдсөн, гүнтэй мэт харагдуулна.</p>
+                <pre style="margin-top: 10px"><code class="hljs css" data-trim data-line-numbers>
+.card {
+  box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+}
+                </code></pre>
+
+                <div class="shadow-row">
+                  <div class="shadow-box" style="box-shadow: none">No shadow</div>
+                  <div class="shadow-box" style="box-shadow: 0 8px 18px rgba(15, 143, 220, 0.22)">Soft</div>
+                  <div class="shadow-box" style="box-shadow: 0 16px 26px rgba(15, 143, 220, 0.22)">Deep</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="color: var(--yellow)">`text-shadow`</h3>
+                <p>Текстэнд сүүдэр, glow, depth нэмэхэд ашиглана.</p>
+                <pre style="margin-top: 10px"><code class="hljs css" data-trim data-line-numbers>
+h1 {
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+                </code></pre>
+
+                <div class="shadow-row">
+                  <div class="shadow-box" style="text-shadow: none">No shadow</div>
+                  <div class="shadow-box" style="text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35)">Soft text</div>
+                  <div
+                    class="shadow-box"
+                    style="
+                      text-shadow:
+                        0 0 10px rgba(122, 216, 255, 0.85),
+                        0 0 22px rgba(122, 216, 255, 0.42);
+                    "
+                  >
+                    Glow text
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="shadow-parts">
+              <div class="shadow-part">
+                <strong>`0`</strong>
+                <span>`offset-x` = баруун/зүүн тийш шилжилт</span>
+              </div>
+              <div class="shadow-part">
+                <strong>`12px`</strong>
+                <span>`offset-y` = доош/дээш шилжилт</span>
+              </div>
+              <div class="shadow-part">
+                <strong>`24px`</strong>
+                <span>`blur-radius` = хэр бүдэг тархах вэ</span>
+              </div>
+              <div class="shadow-part">
+                <strong>`rgba(...)`</strong>
+                <span>`color` = сүүдрийн өнгө ба тунгалаг</span>
+              </div>
+            </div>
+            <p style="margin-top: 10px; font-size: 0.4em; line-height: 1.45">
+              Дараалал нь ихэвчлэн `offset-x offset-y blur-radius spread color`. <br />
+              `spread` нь optional тул хэрэггүй үед алгасаж болно.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">3. Cursor</div>
+            <div class="two-col">
+              <div class="card">
+                <h3 style="color: var(--yellow)">`cursor`</h3>
+                <p>Элемент дээр очиход mouse-ийн дүрс ямар байхыг заана.</p>
+                <pre style="margin-top: 10px"><code class="hljs css" data-trim data-line-numbers>
+a { cursor: pointer; }
+input { cursor: text; }
+button:disabled { cursor: not-allowed; }
+                </code></pre>
+              </div>
+
+              <div class="card">
+                <h3 style="color: var(--sky)">Харагдах төрлүүд</h3>
+                <div class="cursor-row">
+                  <div class="cursor-box cursor-default">default</div>
+                  <div class="cursor-box cursor-pointer">pointer</div>
+                  <div class="cursor-box cursor-text">text</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">4. Box Sizing</div>
+            <div class="box-demo">
+              <img class="box-image" src="./images/p-b-m.png" alt="CSS box model" />
+
+              <div>
+                <div class="card">
+                  <h3 style="color: var(--rose)">box-sizing</h3>
+                  <p>width, height дотор padding, border-н хэмжээг оруулах эсэхийг шийднэ.</p>
+                </div>
+
+                <div class="size-row">
+                  <div class="size-card center">
+                    <h3 style="margin-bottom: 20px; color: var(--sky); font-size: 20px">content-box</h3>
+                    <div class="frame">
+                      <div class="sample-box content-box">120px + нэмэгдэнэ</div>
+                    </div>
+                    <p style="font-size: 0.38em">Үндсэн хэмжээ нь томорно.</p>
+                  </div>
+
+                  <div class="size-card center">
+                    <h3 style="margin-bottom: 20px; color: var(--mint); font-size: 20px">border-box</h3>
+                    <div class="frame">
+                      <div class="sample-box border-box">яг 120px</div>
+                    </div>
+                    <p style="font-size: 0.38em">Үндсэн хэмжээ нь хэвэндээ байна.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">5. Quick Recap</div>
+            <div class="mini-grid">
+              <div class="mini-card">
+                <h3 style="color: var(--mint)">`hover`</h3>
+                <p>Mouse очиход өнгө, хэмжээ, байрлал өөрчилнө.</p>
+              </div>
+              <div class="mini-card">
+                <h3 style="color: var(--peach)">`box-shadow`</h3>
+                <p>Card, button-д гүн ба төвшин нэмнэ.</p>
+              </div>
+              <div class="mini-card">
+                <h3 style="color: var(--yellow)">`text-shadow`</h3>
+                <p>Гарчиг, banner текстийг илүү тодруулна.</p>
+              </div>
+              <div class="mini-card">
+                <h3 style="color: var(--rose)">`cursor`</h3>
+                <p>Элемент ямар үйлдэлтэйг хурдан ойлгуулна.</p>
+              </div>
+              <div class="mini-card">
+                <h3 style="color: var(--sky)">`border-box`</h3>
+                <p>Ихэнх layout-д хамгийн ойлгомжтой сонголт.</p>
+              </div>
+            </div>
+
+            <pre style="margin-top: 14px"><code class="hljs css" data-trim data-line-numbers>
+* { box-sizing: border-box; }
+button:hover { border: 3px solid #ffe27f; }
+.card { box-shadow: 0 12px 24px rgba(0,0,0,0.18); }
+h1 { text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+a { cursor: pointer; }
+            </code></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a href="/">
+      <img src="../logo-white.svg" width="200" style="position: absolute; top: 10px; left: 10px" alt="Pinecone Academy" />
+    </a>
+
+    <script src="../configs/dist/reveal.js"></script>
+    <script src="../configs/plugin/notes/notes.js"></script>
+    <script src="../configs/plugin/markdown/markdown.js"></script>
+    <script src="../configs/plugin/highlight/highlight.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

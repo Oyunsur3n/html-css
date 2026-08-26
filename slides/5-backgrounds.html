@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>CSS Backgrounds</title>
+
+    <link rel="stylesheet" href="../configs/dist/reset.css" />
+    <link rel="stylesheet" href="../configs/dist/reveal.css" />
+    <link rel="stylesheet" href="../configs/dist/theme/black.css" />
+    <link rel="stylesheet" href="../configs/plugin/highlight/monokai.css" />
+    <style>
+      :root {
+        --bg-1: #081423;
+        --bg-2: #14324a;
+        --panel: rgba(7, 18, 31, 0.9);
+        --panel-soft: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f4fbff;
+        --muted: #bdd0df;
+        --mint: #90f4c8;
+        --sky: #68d2ff;
+        --peach: #ffbb92;
+        --yellow: #ffe27e;
+      }
+
+      .reveal {
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(104, 210, 255, 0.16), transparent 25%), radial-gradient(circle at bottom right, rgba(144, 244, 200, 0.14), transparent 22%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      }
+
+      .reveal .slides section,
+      .reveal .slides section section {
+        text-align: left;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        text-transform: none;
+        letter-spacing: -0.03em;
+      }
+
+      .reveal pre {
+        width: 100%;
+        margin: 0;
+        border-radius: 20px;
+        box-shadow: none;
+      }
+
+      .reveal pre code {
+        max-height: 360px;
+        padding: 14px !important;
+        font-size: 0.62em;
+        line-height: 1.45;
+      }
+
+      .lesson-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 22px 24px;
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+      }
+
+      .compact {
+        padding: 18px 20px;
+      }
+
+      .tag-pill {
+        display: inline-block;
+        color: var(--sky);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        padding: 7px 12px;
+        font-size: 0.46em;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: 1.95em;
+        line-height: 1.05;
+        margin-bottom: 0.14em;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .accent {
+        color: var(--mint);
+      }
+
+      .two-col {
+        /* display: grid;
+        grid-template-columns: 1.05fr 0.95fr; */
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        /* align-items: start; */
+      }
+
+      .two-col.equal {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .mini-card,
+      .demo-card,
+      .property-card {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 14px 16px;
+      }
+
+      .mini-card h3,
+      .demo-card h3,
+      .property-card h3 {
+        margin: 0 0 8px;
+        font-size: 0.62em;
+      }
+
+      .mini-card p,
+      .demo-card p,
+      .property-card p,
+      .rule-list li {
+        margin: 0;
+        font-size: 0.48em;
+        line-height: 1.45;
+      }
+
+      .rule-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .rule-list li + li {
+        margin-top: 8px;
+      }
+
+      .browser-card {
+        background: #f8fbff;
+        color: #17304d;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .browser-top {
+        background: #dbe9f9;
+        padding: 10px 14px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .browser-body {
+        padding: 18px;
+      }
+
+      .scene {
+        border-radius: 18px;
+        min-height: 220px;
+        padding: 18px;
+        color: #17304d;
+        display: flex;
+        align-items: flex-end;
+        font-size: 0.54em;
+        font-weight: 700;
+      }
+
+      .scene.pattern {
+        background-color: #dbf4ff;
+        background-image: linear-gradient(90deg, rgba(22, 50, 74, 0.08) 1px, transparent 1px), linear-gradient(rgba(22, 50, 74, 0.08) 1px, transparent 1px);
+        background-size: 34px 34px;
+      }
+
+      .scene.repeat-demo {
+        background-color: #fff7de;
+        background-image: radial-gradient(circle, #ffbb92 22%, transparent 24%);
+        background-size: 52px 52px;
+        background-repeat: repeat;
+      }
+
+      .scene.position-demo {
+        background-color: #eaf7ff;
+        background-image: radial-gradient(circle at center, #68d2ff 0, #68d2ff 18px, transparent 19px);
+        background-repeat: no-repeat;
+        background-position: right 22px bottom 22px;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .chip {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 0.44em;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .summary-item {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px;
+      }
+
+      .summary-item strong {
+        display: block;
+        font-size: 0.5em;
+        margin-bottom: 8px;
+      }
+
+      .summary-item span {
+        display: block;
+        font-size: 0.43em;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+
+      .center {
+        text-align: center !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">CSS Backgrounds</div>
+            <div class="two-col">
+              <div>
+                <h1 class="hero-title">`background` property-ууд</h1>
+                <p class="muted" style="font-size: 0.58em; line-height: 1.5">Element-ийн арын өнгө, зураг, хэмжээ, давталт, байрлалыг удирдана.</p>
+                <div class="chip-row">
+                  <div class="chip">`background-color`</div>
+                  <div class="chip">`background-image`</div>
+                  <div class="chip">`background-size`</div>
+                  <div class="chip">`background-repeat`</div>
+                  <div class="chip">`background-position`</div>
+                </div>
+              </div>
+
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #ff7b7b"></span>
+                  <span class="dot" style="background: #ffd86b"></span>
+                  <span class="dot" style="background: #7be495"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="scene pattern">background demo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">1. Color & Image</div>
+            <div class="card-grid">
+              <div class="property-card">
+                <h3 style="color: var(--mint)">`background-color`</h3>
+                <p>Арын өнгийг дангаар нь будна.</p>
+                <pre style="margin-top: 10px"><code class="hljs css" data-trim data-line-numbers>
+.card {
+  background-color: lightblue;
+}
+                </code></pre>
+              </div>
+
+              <div class="property-card">
+                <h3 style="color: var(--sky)">`background-image`</h3>
+                <p>Арын зураг эсвэл gradient тавина.</p>
+                <pre style="margin-top: 10px"><code class="hljs css" data-trim data-line-numbers>
+.hero {
+  background-image: url("stars.png");
+}
+                </code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">2. Size, Repeat & Position</div>
+            <div class="card-grid">
+              <div class="property-card">
+                <h3 style="color: var(--mint)">`background-size`</h3>
+                <p>Зураг том, жижиг эсвэл бүтнээрээ багтахыг шийднэ.</p>
+                <ul class="rule-list" style="margin-top: 10px">
+                  <li>`cover` = бүх хэсгийг дүүргэнэ</li>
+                  <li>`contain` = бүтнээр нь багтаана</li>
+                </ul>
+              </div>
+
+              <div class="property-card">
+                <h3 style="color: var(--peach)">`background-repeat`</h3>
+                <p>Зураг давтагдах эсэхийг шийднэ.</p>
+                <ul class="rule-list" style="margin-top: 10px">
+                  <li>`repeat` = бүх тал руу давтана</li>
+                  <li>`no-repeat` = нэг л удаа гарна</li>
+                </ul>
+              </div>
+
+              <div class="property-card">
+                <h3 style="color: var(--yellow)">`background-position`</h3>
+                <p>Зургийг хаана байрлуулахыг заана.</p>
+                <ul class="rule-list" style="margin-top: 10px">
+                  <li>`center` = голд</li>
+                  <li>`top right` = баруун дээд</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Visual idea</div>
+            <div class="two-col equal">
+              <div class="demo-card">
+                <h3 style="color: var(--peach)">Repeat</h3>
+                <p style="margin-bottom: 10px">Жижиг дүрс олон давтагдаж дэвсгэр болдог.</p>
+                <div class="scene repeat-demo">repeat</div>
+              </div>
+
+              <div class="demo-card">
+                <h3 style="color: var(--sky)">Position</h3>
+                <p style="margin-bottom: 10px">Нэг зураг буланд эсвэл төвд байрлаж болно.</p>
+                <div class="scene position-demo">bottom right</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">Quick example</div>
+            <div class="two-col">
+              <div>
+                <h2 style="margin-bottom: 14px">Нэг дор ашиглах</h2>
+                <pre><code class="hljs css" data-trim data-line-numbers>
+.banner {
+  background-color: #eaf7ff;
+  background-image: url("cloud.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+                </code></pre>
+              </div>
+
+              <div class="mini-card">
+                <h3 style="color: var(--mint)">Санаарай</h3>
+                <p>`color` нь текстийн өнгө, `background-color` нь арын өнгө.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a href="/">
+      <img src="../logo-white.svg" width="200" style="position: absolute; top: 10px; left: 10px" alt="Pinecone Academy" />
+    </a>
+
+    <script src="../configs/dist/reveal.js"></script>
+    <script src="../configs/plugin/notes/notes.js"></script>
+    <script src="../configs/plugin/markdown/markdown.js"></script>
+    <script src="../configs/plugin/highlight/highlight.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

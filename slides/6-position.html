@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>CSS Position</title>
+
+    <link rel="stylesheet" href="../configs/dist/reset.css" />
+    <link rel="stylesheet" href="../configs/dist/reveal.css" />
+    <link rel="stylesheet" href="../configs/dist/theme/black.css" />
+    <link rel="stylesheet" href="../configs/plugin/highlight/monokai.css" />
+    <style>
+      :root {
+        --bg-1: #081624;
+        --bg-2: #173754;
+        --panel: rgba(8, 20, 34, 0.9);
+        --panel-soft: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f6fbff;
+        --muted: #bfd1df;
+        --mint: #91f4c7;
+        --sky: #73d5ff;
+        --peach: #ffbe91;
+        --yellow: #ffe57a;
+        --rose: #ff8ead;
+        --ink: #17304b;
+      }
+
+      .reveal {
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(115, 213, 255, 0.16), transparent 24%), radial-gradient(circle at bottom right, rgba(145, 244, 199, 0.14), transparent 22%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      }
+
+      .reveal .slides section,
+      .reveal .slides section section {
+        text-align: left;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        text-transform: none;
+        letter-spacing: -0.03em;
+      }
+
+      .reveal pre {
+        width: 100%;
+        margin: 0;
+        border-radius: 18px;
+        box-shadow: none;
+      }
+
+      .reveal pre code {
+        max-height: 200px;
+        padding: 12px !important;
+        font-size: 0.55em;
+        line-height: 1.42;
+      }
+
+      .lesson-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 22px 24px;
+        box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
+      }
+
+      .tag-pill {
+        display: inline-block;
+        color: var(--sky);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        padding: 7px 12px;
+        font-size: 0.42em;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: 70px;
+        line-height: 1.02;
+        margin-bottom: 0.14em;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .accent {
+        color: var(--mint);
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 0.98fr 1.02fr;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .two-col.equal {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .card,
+      .demo-card,
+      .mini-card,
+      .value-card {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 14px 16px;
+      }
+
+      .card h3,
+      .demo-card h3,
+      .mini-card h3,
+      .value-card h3 {
+        margin: 0 0 8px;
+        font-size: 0.58em;
+      }
+
+      .card p,
+      .demo-card p,
+      .mini-card p,
+      .value-card p {
+        margin: 0;
+        font-size: 0.44em;
+        line-height: 1.42;
+      }
+
+      .browser-card {
+        background: #f7fbff;
+        color: var(--ink);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 18px 28px rgba(0, 0, 0, 0.2);
+      }
+
+      .browser-top {
+        background: #dbe9f7;
+        padding: 10px 14px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .browser-body {
+        padding: 16px;
+      }
+
+      .scene {
+        min-height: 250px;
+        border-radius: 18px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .city-scene {
+        background: linear-gradient(180deg, #ecf8ff 0%, #cfeeff 68%, #b6dbf2 68%, #b6dbf2 100%);
+      }
+
+      .cloud,
+      .cloud::before,
+      .cloud::after {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 999px;
+        content: "";
+      }
+
+      .cloud {
+        width: 70px;
+        height: 24px;
+        top: 36px;
+      }
+
+      .cloud::before {
+        width: 30px;
+        height: 30px;
+        left: 12px;
+        top: -14px;
+      }
+
+      .cloud::after {
+        width: 38px;
+        height: 38px;
+        left: 34px;
+        top: -18px;
+      }
+
+      .cloud.one {
+        left: 34px;
+      }
+
+      .cloud.two {
+        right: 40px;
+        top: 58px;
+        transform: scale(0.9);
+      }
+
+      .road {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 84px;
+        background: linear-gradient(180deg, #3e5970, #263949);
+      }
+
+      .road::after {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        top: 38px;
+        height: 8px;
+        background: repeating-linear-gradient(90deg, #fff4a8 0 34px, transparent 34px 56px);
+        border-radius: 999px;
+      }
+
+      .house {
+        position: absolute;
+        bottom: 84px;
+        width: 104px;
+        height: 88px;
+        border-radius: 14px 14px 10px 10px;
+      }
+
+      .house::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        top: -28px;
+        height: 42px;
+        background: inherit;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+
+      .house.a {
+        left: 34px;
+        background: #ffd084;
+      }
+
+      .house.b {
+        left: 156px;
+        background: #91f4c7;
+      }
+
+      .house.c {
+        right: 34px;
+        background: #8bd9ff;
+      }
+
+      .door {
+        position: absolute;
+        bottom: 0;
+        left: 38px;
+        width: 28px;
+        height: 42px;
+        border-radius: 8px 8px 0 0;
+        background: rgba(23, 48, 75, 0.78);
+      }
+
+      .window {
+        position: absolute;
+        top: 20px;
+        width: 22px;
+        height: 18px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.76);
+      }
+
+      .window.left {
+        left: 18px;
+      }
+
+      .window.right {
+        right: 18px;
+      }
+
+      .badge {
+        position: absolute;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 0.3em;
+        font-weight: 700;
+        color: white;
+      }
+
+      .badge.sky {
+        background: #1699d8;
+      }
+
+      .badge.mint {
+        background: #18aa7b;
+      }
+
+      .badge.peach {
+        background: #e08a4f;
+      }
+
+      .badge.rose {
+        background: #dc6486;
+      }
+
+      .badge.static {
+        left: 34px;
+        bottom: 186px;
+      }
+
+      .badge.relative {
+        left: 176px;
+        bottom: 208px;
+      }
+
+      .scene-label {
+        position: absolute;
+        left: 14px;
+        bottom: 12px;
+        font-size: 0.34em;
+        font-weight: 700;
+        color: #5f7891;
+      }
+
+      .phone-scene {
+        background: linear-gradient(180deg, #f3f9ff, #e1f2ff);
+        padding: 18px;
+      }
+
+      .phone-frame {
+        width: 250px;
+        height: 264px;
+        border-radius: 26px;
+        margin: 0 auto;
+        background: white;
+        border: 10px solid #153651;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .app-bar {
+        height: 44px;
+        background: linear-gradient(135deg, #1699d8, #13b0a5);
+      }
+
+      .chat-bubble {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        height: 34px;
+        border-radius: 14px;
+        background: #edf6ff;
+      }
+
+      .chat-bubble.one {
+        top: 62px;
+      }
+
+      .chat-bubble.two {
+        top: 108px;
+        right: 64px;
+      }
+
+      .chat-bubble.three {
+        top: 154px;
+        left: 64px;
+      }
+
+      .emoji-sticker {
+        width: 62px;
+        height: 62px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #ffe57a, #ffbe91);
+        position: absolute;
+        right: 18px;
+        top: 98px;
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+        box-shadow: 0 12px 24px rgba(230, 152, 78, 0.3);
+      }
+
+      .pointer {
+        position: absolute;
+        width: 54px;
+        height: 54px;
+        border: 3px dashed rgba(22, 153, 216, 0.58);
+        border-radius: 18px;
+      }
+
+      .pointer.absolute {
+        right: 22px;
+        top: 102px;
+      }
+
+      .compare-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .scroll-card {
+        background: #f8fbff;
+        color: var(--ink);
+        border-radius: 22px;
+        padding: 12px;
+      }
+
+      .explain-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 0 0 14px;
+      }
+
+      .explain-chip {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 12px 14px;
+      }
+
+      .explain-chip h3 {
+        margin: 0 0 6px;
+        font-size: 0.48em;
+      }
+
+      .explain-chip p {
+        margin: 0;
+        font-size: 0.4em;
+        line-height: 1.45;
+      }
+
+      .scroll-window {
+        position: relative;
+        height: 250px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: linear-gradient(180deg, #edf8ff, #dbeefe);
+      }
+
+      .top-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.34em;
+        font-weight: 700;
+      }
+
+      .top-bar.fixed {
+        background: linear-gradient(135deg, #dc6486, #ff8ead);
+      }
+
+      .top-bar.sticky {
+        background: linear-gradient(135deg, #1699d8, #13b0a5);
+        top: 44px;
+      }
+
+      .feed {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 54px;
+        bottom: 14px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .feed-card {
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.94);
+      }
+
+      .feed-card.short {
+        height: 42px;
+      }
+
+      .feed-card.tall {
+        height: 58px;
+      }
+
+      .feed-card.mid {
+        height: 50px;
+      }
+
+      .layer-scene {
+        background: linear-gradient(180deg, #f4f9ff, #dcefff);
+      }
+
+      .poster {
+        position: absolute;
+        width: 150px;
+        height: 190px;
+        border-radius: 24px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 14px;
+        color: white;
+        font-size: 0.42em;
+        font-weight: 700;
+        box-shadow: 0 18px 28px rgba(0, 0, 0, 0.18);
+      }
+
+      .poster.back {
+        left: 54px;
+        top: 44px;
+        background: linear-gradient(180deg, #73d5ff, #1699d8);
+      }
+
+      .poster.middle {
+        left: 122px;
+        top: 28px;
+        background: linear-gradient(180deg, #91f4c7, #18aa7b);
+      }
+
+      .poster.front {
+        left: 192px;
+        top: 60px;
+        background: linear-gradient(180deg, #ffbe91, #e08a4f);
+      }
+
+      .z-tag {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 0.28em;
+      }
+
+      .practice-wrap {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .practice-card {
+        background: #f8fbff;
+        color: var(--ink);
+        border-radius: 22px;
+        padding: 14px;
+        min-height: 270px;
+      }
+
+      .practice-card h3 {
+        margin: 0 0 12px;
+        font-size: 0.52em;
+      }
+
+      .mini-scene {
+        height: 180px;
+        border-radius: 18px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(180deg, #eef8ff, #dcedfb);
+      }
+
+      .corner-note {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 72px;
+        height: 72px;
+        background: #ffe57a;
+        border-radius: 12px;
+        transform: rotate(8deg);
+        box-shadow: 0 10px 18px rgba(196, 164, 35, 0.24);
+      }
+
+      .cookie-bar {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        height: 40px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #153651, #23537a);
+      }
+
+      .avatar {
+        position: absolute;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff8ead, #dc6486);
+        right: 16px;
+        bottom: 14px;
+        border: 4px solid white;
+      }
+
+      .choice-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+
+      .choice {
+        border-radius: 999px;
+        background: rgba(23, 48, 75, 0.08);
+        padding: 7px 12px;
+        font-size: 0.34em;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">CSS Position</div>
+            <div class="two-col">
+              <div>
+                <h1 class="hero-title">Element-ээ <br /><span class="accent">яг хаана</span> харагдуулах вэ?</h1>
+              </div>
+
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #ff7d7d"></span>
+                  <span class="dot" style="background: #ffd76a"></span>
+                  <span class="dot" style="background: #75db95"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="scene city-scene">
+                    <div class="cloud one"></div>
+                    <div class="cloud two"></div>
+                    <div class="house a">
+                      <div class="window left"></div>
+                      <div class="window right"></div>
+                      <div class="door"></div>
+                    </div>
+                    <div class="house b">
+                      <div class="window left"></div>
+                      <div class="window right"></div>
+                      <div class="door"></div>
+                    </div>
+                    <div class="house c">
+                      <div class="window left"></div>
+                      <div class="window right"></div>
+                      <div class="door"></div>
+                    </div>
+                    <div class="badge sky static">static</div>
+                    <div class="badge mint relative">relative</div>
+                    <div class="road"></div>
+                    <div class="scene-label">position = хаана байрлах дүрэм</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">1. static vs relative</div>
+            <div class="two-col equal">
+              <div class="demo-card">
+                <h3 style="color: var(--sky)">static</h3>
+                <p style="margin-bottom: 10px">Default. Юмнууд дарааллаараа зогсоно.</p>
+                <div class="browser-card">
+                  <div class="browser-body">
+                    <div class="scene city-scene" style="min-height: 220px">
+                      <div class="house a" style="left: 24px; bottom: 62px"></div>
+                      <div class="house b" style="left: 140px; bottom: 62px"></div>
+                      <div class="house c" style="right: 24px; bottom: 62px"></div>
+                      <div class="badge sky" style="left: 140px; bottom: 158px">1 2 3</div>
+                      <div class="road" style="height: 62px"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-card">
+                <h3 style="color: var(--mint)">relative</h3>
+                <p style="margin-bottom: 10px">Өөрийн байрнаасаа жаахан шилжинэ.</p>
+                <div class="browser-card">
+                  <div class="browser-body">
+                    <div class="scene city-scene" style="min-height: 220px">
+                      <div class="house a" style="left: 24px; bottom: 62px"></div>
+                      <div class="house b" style="left: 166px; bottom: 84px; box-shadow: 0 0 0 4px rgba(24, 170, 123, 0.18)"></div>
+                      <div class="house c" style="right: 24px; bottom: 62px"></div>
+                      <div class="badge mint" style="left: 176px; bottom: 182px">top: -22px</div>
+                      <div class="badge rose" style="left: 136px; bottom: 152px">left: 10px</div>
+                      <div class="road" style="height: 62px"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <pre style="margin-top: 16px"><code class="hljs css" data-trim>
+.card {
+  position: relative;
+  top: -22px;
+  left: 10px;
+}
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">2. absolute</div>
+            <div class="two-col">
+              <div>
+                <h2 style="margin-bottom: 10px; font-size: 60px">Sticker шиг буланд наана</h2>
+                <p class="muted" style="font-size: 0.54em; margin-bottom: 14px"><span style="color: #3cb371"> absolute</span> нь хамгийн ойрын `position: relative` parent-аасаа хамаарч байрлана.</p>
+                <pre><code class="hljs css" data-trim>
+.phone {
+  position: relative;
+}
+
+.sticker {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+                </code></pre>
+              </div>
+
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #ff7d7d"></span>
+                  <span class="dot" style="background: #ffd76a"></span>
+                  <span class="dot" style="background: #75db95"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="scene phone-scene">
+                    <div class="phone-frame">
+                      <div class="app-bar"></div>
+                      <div class="chat-bubble one"></div>
+                      <div class="chat-bubble two"></div>
+                      <div class="chat-bubble three"></div>
+                      <div class="emoji-sticker">NEW</div>
+                    </div>
+                    <div class="pointer absolute"></div>
+                    <div class="badge peach" style="right: 18px; top: 14px">top / right</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">3. fixed vs sticky</div>
+            <div class="explain-bar">
+              <div class="explain-chip">
+                <h3 style="color: var(--rose)">fixed = дэлгэцэнд түгжигдэнэ</h3>
+                <p>
+                  Scroll хийсэн ч яг тэр газраа үлдэнэ. <br />
+                  <span style="opacity: 0.7; font-size: 14px">Жишээ нь chat button, help icon.</span>
+                </p>
+              </div>
+              <div class="explain-chip">
+                <h3 style="color: var(--sky)">sticky = эхлээд энгийн, дараа нь наалдана</h3>
+                <p>
+                  Өөрийн хэсэг дээрээ scroll-доод ирэх үед дээд талд тогтдог. <br />
+                  <span style="opacity: 0.7; font-size: 14px">Жишээ нь lesson menu.</span>
+                </p>
+              </div>
+            </div>
+            <div class="compare-row">
+              <div class="scroll-card">
+                <h3 style="margin: 0 0 10px; font-size: 0.58em; color: #dc6486">fixed</h3>
+                <div class="scroll-window">
+                  <div class="top-bar fixed">Always on screen</div>
+                  <div class="feed" style="top: 56px">
+                    <div class="feed-card short"></div>
+                    <div class="feed-card tall"></div>
+                    <div class="feed-card mid"></div>
+                    <div class="feed-card tall"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scroll-card">
+                <h3 style="margin: 0 0 10px; font-size: 0.58em; color: #1699d8">sticky</h3>
+                <div class="scroll-window">
+                  <div class="feed">
+                    <div class="feed-card tall"></div>
+                    <div class="top-bar sticky">Stops here while scrolling</div>
+                    <div class="feed-card short" style="margin-top: 44px"></div>
+                    <div class="feed-card mid"></div>
+                    <div class="feed-card tall"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">4. z-index</div>
+            <div class="two-col">
+              <div>
+                <h2 style="margin-bottom: 10px">Хэн нь урд талд гарах вэ?</h2>
+                <div class="mini-grid">
+                  <div class="mini-card">
+                    <h3 style="color: var(--sky)">Бага тоо</h3>
+                    <p>Арын давхарга</p>
+                  </div>
+                  <div class="mini-card">
+                    <h3 style="color: var(--peach)">Их тоо</h3>
+                    <p>Урд давхарга</p>
+                  </div>
+                </div>
+                <pre style="margin-top: 14px"><code class="hljs css" data-trim>
+.menu { position: fixed; z-index: 20; }
+.modal { position: fixed; z-index: 50; }
+                </code></pre>
+              </div>
+
+              <div class="browser-card">
+                <div class="browser-body">
+                  <div class="scene layer-scene">
+                    <div class="poster back">
+                      Sky
+                      <div class="z-tag">z: 1</div>
+                    </div>
+                    <div class="poster middle">
+                      Mint
+                      <div class="z-tag">z: 2</div>
+                    </div>
+                    <div class="poster front">
+                      Peach
+                      <div class="z-tag">z: 3</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">5. Which one?</div>
+            <h2 style="margin-bottom: 14px">Эдгээрт ямар `position` тохирох вэ?</h2>
+            <div class="practice-wrap">
+              <div class="practice-card">
+                <h3>Буланд наалт</h3>
+                <div class="mini-scene">
+                  <div class="corner-note"></div>
+                </div>
+                <div class="choice-row">
+                  <span class="choice">relative</span>
+                  <span class="choice">absolute</span>
+                </div>
+              </div>
+
+              <div class="practice-card">
+                <h3>Доод cookie bar</h3>
+                <div class="mini-scene">
+                  <div class="cookie-bar"></div>
+                </div>
+                <div class="choice-row">
+                  <span class="choice">fixed</span>
+                  <span class="choice">sticky</span>
+                </div>
+              </div>
+
+              <div class="practice-card">
+                <h3>Chat avatar</h3>
+                <div class="mini-scene">
+                  <div class="avatar"></div>
+                </div>
+                <div class="choice-row">
+                  <span class="choice">absolute</span>
+                  <span class="choice">z-index</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a href="/">
+      <img src="../logo-white.svg" width="200" style="position: absolute; top: 10px; left: 10px" alt="Pinecone Academy" />
+    </a>
+
+    <script src="../configs/dist/reveal.js"></script>
+    <script src="../configs/plugin/notes/notes.js"></script>
+    <script src="../configs/plugin/markdown/markdown.js"></script>
+    <script src="../configs/plugin/highlight/highlight.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

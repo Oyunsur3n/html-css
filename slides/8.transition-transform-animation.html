@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>Transition, Transform, Animation</title>
+
+    <link rel="stylesheet" href="../configs/dist/reset.css" />
+    <link rel="stylesheet" href="../configs/dist/reveal.css" />
+    <link rel="stylesheet" href="../configs/dist/theme/black.css" />
+    <link rel="stylesheet" href="../configs/plugin/highlight/monokai.css" />
+
+    <style>
+      :root {
+        --bg-1: #07111c;
+        --bg-2: #12324f;
+        --panel: rgba(7, 18, 30, 0.9);
+        --panel-soft: rgba(255, 255, 255, 0.07);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f8fbff;
+        --muted: #bdd0df;
+        --sky: #79d7ff;
+        --mint: #97f0c9;
+        --yellow: #ffe08a;
+        --peach: #ffb98c;
+        --rose: #ff99aa;
+        --ink: #1d344e;
+      }
+
+      .reveal {
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(121, 215, 255, 0.17), transparent 23%), radial-gradient(circle at bottom right, rgba(151, 240, 201, 0.14), transparent 24%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      }
+
+      .reveal .slides section,
+      .reveal .slides section section {
+        text-align: left;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        text-transform: none;
+        letter-spacing: -0.03em;
+      }
+
+      .reveal pre {
+        width: 100%;
+        margin: 0;
+        border-radius: 18px;
+        box-shadow: none;
+      }
+
+      .reveal pre code {
+        max-height: 260px;
+        padding: 14px !important;
+        font-size: 0.54em !important;
+        line-height: 1.45;
+      }
+
+      .lesson-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 22px 24px;
+        box-shadow: 0 20px 42px rgba(0, 0, 0, 0.24);
+      }
+
+      .tag-pill {
+        display: inline-block;
+        color: var(--sky);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        padding: 7px 12px;
+        font-size: 0.42em !important;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: 60px !important;
+        line-height: 1.04;
+        margin-bottom: 0.16em;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .accent {
+        color: var(--mint);
+      }
+
+      .sky {
+        color: var(--sky);
+      }
+
+      .yellow {
+        color: var(--yellow);
+      }
+
+      .two-col,
+      .three-col,
+      .mini-grid,
+      .compare-grid {
+        display: grid;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .two-col {
+        grid-template-columns: 1.02fr 0.98fr;
+      }
+
+      .three-col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mini-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .compare-grid {
+        grid-template-columns: 0.9fr 1.05fr 1.05fr 1.1fr;
+      }
+
+      .card,
+      .mini-card,
+      .demo-card,
+      .compare-cell {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 14px 16px;
+      }
+
+      .card h3,
+      .mini-card h3,
+      .demo-card h3,
+      .compare-cell h3 {
+        margin: 0 0 8px;
+        font-size: 0.58em !important;
+      }
+
+      .card p,
+      .mini-card p,
+      .demo-card p,
+      .compare-cell p,
+      .rule-list li,
+      .property-list li,
+      .tiny-list li {
+        margin: 0;
+        font-size: 0.43em !important;
+        line-height: 1.42;
+      }
+
+      .rule-list,
+      .property-list,
+      .tiny-list {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0 0;
+      }
+
+      .rule-list li + li,
+      .property-list li + li,
+      .tiny-list li + li {
+        margin-top: 7px;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .chip {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 0.39em !important;
+      }
+
+      .browser-card {
+        background: #f8fbff;
+        color: var(--ink);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 34px rgba(0, 0, 0, 0.22);
+      }
+
+      .browser-top {
+        background: #dceaf8;
+        padding: 10px 14px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .browser-body {
+        padding: 18px;
+      }
+
+      .scene {
+        border-radius: 20px;
+        background: linear-gradient(180deg, #eef8ff, #dcefff);
+        padding: 18px;
+      }
+
+      .state-row,
+      .transform-row,
+      .anim-row {
+        display: grid;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .state-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .transform-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .anim-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .state-box,
+      .transform-box,
+      .anim-box {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(29, 52, 78, 0.12);
+        border-radius: 18px;
+        padding: 14px;
+        min-height: 140px;
+      }
+
+      .state-box h4,
+      .transform-box h4,
+      .anim-box h4 {
+        margin: 0 0 10px;
+        color: #214261;
+        font-size: 0.42em !important;
+      }
+
+      .demo-btn,
+      .demo-card-ui,
+      .demo-tile {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .demo-btn {
+        min-width: 130px;
+        height: 58px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #0ea5e9, #2563eb);
+        color: white;
+        font-size: 0.36em !important;
+        font-weight: 700;
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease,
+          background-color 0.4s ease;
+        box-shadow: 0 14px 24px rgba(37, 99, 235, 0.24);
+      }
+
+      .demo-btn:hover {
+        transform: translateY(-8px) scale(1.05);
+        box-shadow: 0 24px 34px rgba(14, 165, 233, 0.28);
+        background: linear-gradient(135deg, #06b6d4, #2563eb);
+      }
+
+      .demo-card-ui {
+        width: 180px;
+        height: 100px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #ffffff, #eff7ff);
+        color: #214261;
+        font-size: 0.36em !important;
+        font-weight: 700;
+        transition-property: transform, box-shadow, border-radius;
+        transition-duration: 0.7s;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: 0.1s;
+        box-shadow: 0 12px 22px rgba(29, 52, 78, 0.14);
+      }
+
+      .demo-card-ui:hover {
+        transform: rotate(-4deg) scale(1.06);
+        border-radius: 32px;
+        box-shadow: 0 24px 36px rgba(29, 52, 78, 0.2);
+      }
+
+      .road {
+        position: relative;
+        height: 72px;
+        border-radius: 999px;
+        background: rgba(29, 52, 78, 0.08);
+        overflow: hidden;
+      }
+
+      .car {
+        width: 62px;
+        height: 40px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #fb7185, #f97316);
+        position: absolute;
+        top: 16px;
+        left: 14px;
+        animation: drive 3.2s ease-in-out infinite alternate;
+      }
+
+      .car::before,
+      .car::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #19324c;
+      }
+
+      .car::before {
+        left: 8px;
+      }
+
+      .car::after {
+        right: 8px;
+      }
+
+      .shape {
+        width: 68px;
+        height: 68px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #38bdf8, #22c55e);
+        margin: 18px auto 10px;
+      }
+
+      .translate-shape {
+        transform: translateX(26px);
+      }
+
+      .scale-shape {
+        transform: scale(1.28);
+      }
+
+      .rotate-shape {
+        transform: rotate(28deg);
+      }
+
+      .combo-shape {
+        transform: translateY(-6px) rotate(-18deg) scale(1.1);
+        border-radius: 28px;
+      }
+
+      .axis {
+        height: 4px;
+        margin: 12px 0 0;
+        background: linear-gradient(90deg, #94a3b8, #cbd5e1);
+        border-radius: 999px;
+        position: relative;
+      }
+
+      .axis::after {
+        content: "";
+        position: absolute;
+        right: -2px;
+        top: -4px;
+        border-left: 10px solid #94a3b8;
+        border-top: 6px solid transparent;
+        border-bottom: 6px solid transparent;
+      }
+
+      .floating-card,
+      .loader,
+      .pulse-ring {
+        margin: 18px auto 0;
+      }
+
+      .floating-card {
+        width: 120px;
+        height: 78px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #fef3c7, #fdba74);
+        box-shadow: 0 18px 28px rgba(251, 146, 60, 0.24);
+        animation: floatCard 2.6s ease-in-out infinite;
+      }
+
+      .loader {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 8px solid rgba(37, 99, 235, 0.12);
+        border-top-color: #2563eb;
+        animation: spin 1.2s linear infinite;
+      }
+
+      .pulse-ring {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+        animation: pulse 1.8s ease-out infinite;
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: 1fr 46px 1fr;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .tiny-arrow {
+        text-align: center;
+        color: var(--sky);
+        font-size: 14px !important;
+      }
+
+      .label {
+        display: inline-block;
+        margin-top: 8px;
+        font-size: 0.33em !important;
+        color: #53708c;
+      }
+
+      .code-note {
+        margin-top: 10px;
+        font-size: 0.36em !important;
+        color: var(--muted);
+      }
+
+      .timing-demo {
+        display: grid;
+        gap: 12px;
+      }
+
+      .timing-hint {
+        margin: 0 0 12px;
+        font-size: 0.36em !important;
+        color: #53708c;
+      }
+
+      .timing-track {
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(29, 52, 78, 0.12);
+        border-radius: 18px;
+        padding: 12px 14px;
+      }
+
+      .timing-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+        color: #214261;
+        font-size: 0.36em !important;
+        font-weight: 700;
+      }
+
+      .timing-head span:last-child {
+        color: #53708c;
+        font-weight: 600;
+      }
+
+      .timing-lane {
+        position: relative;
+        height: 18px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(14, 165, 233, 0.12), rgba(37, 99, 235, 0.06));
+        overflow: hidden;
+      }
+
+      .timing-lane::after {
+        content: "";
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(29, 52, 78, 0.3);
+        transform: translateY(-50%);
+      }
+
+      .timing-ball {
+        position: absolute;
+        top: 50%;
+        left: 6px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        transform: translate(0, -50%);
+        transition-property: transform;
+        transition-duration: 1.8s;
+        box-shadow: 0 10px 18px rgba(37, 99, 235, 0.2);
+      }
+
+      .timing-track:hover .timing-ball,
+      .timing-demo:hover .timing-ball {
+        transform: translate(250px, -50%);
+      }
+
+      .timing-ball.linear {
+        background: linear-gradient(135deg, #38bdf8, #2563eb);
+        transition-timing-function: linear;
+      }
+
+      .timing-ball.ease {
+        background: linear-gradient(135deg, #34d399, #0f766e);
+        transition-timing-function: ease;
+      }
+
+      .timing-ball.ease-in {
+        background: linear-gradient(135deg, #fbbf24, #f97316);
+        transition-timing-function: ease-in;
+      }
+
+      .timing-ball.ease-out {
+        background: linear-gradient(135deg, #fb7185, #e11d48);
+        transition-timing-function: ease-out;
+      }
+
+      .timing-ball.bezier {
+        background: linear-gradient(135deg, #c084fc, #7c3aed);
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes drive {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(240px);
+        }
+      }
+
+      @keyframes floatCard {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-14px) rotate(-4deg);
+        }
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45);
+        }
+        70% {
+          transform: scale(1.2);
+          box-shadow: 0 0 0 22px rgba(34, 197, 94, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">CSS Motion Basics</span>
+            <div class="two-col">
+              <div>
+                <h1 class="hero-title">Transition, Transform, Animation</h1>
+                <p class="muted" style="font-size: 0.6em; line-height: 1.42">Вэб дээрх хөдөлгөөнтэй, амьд мэдрэмжтэй интерфэйсийг CSS-ээр яаж хийдгийг энгийнээр ойлгоё.</p>
+                <div class="chip-row">
+                  <span class="chip">Transition = аажмаар өөрчлөгдөх</span>
+                  <span class="chip">Transform = хэлбэр, байрлал өөрчлөх</span>
+                  <span class="chip">Animation = keyframes-тэй хөдөлгөөн</span>
+                </div>
+              </div>
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #fb7185"></span>
+                  <span class="dot" style="background: #fbbf24"></span>
+                  <span class="dot" style="background: #4ade80"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="scene">
+                    <div class="timeline">
+                      <div class="state-box">
+                        <h4>Энгийн төлөв</h4>
+                        <button class="demo-btn">Hover хийгээрэй</button>
+                      </div>
+                      <div class="tiny-arrow">→</div>
+                      <div class="state-box">
+                        <h4>Амь орсон төлөв</h4>
+                        <div class="floating-card"></div>
+                      </div>
+                    </div>
+                    <p class="label">Хэрэглэгчийн анхаарал татах, ойлгомжтой feedback өгөхөд ашиглана.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Юу сурах вэ?</span>
+            <div class="three-col">
+              <div class="card">
+                <h3 class="sky">1. Transition гэж юу вэ?</h3>
+                <p>Hover, focus, click хийхэд property-г огцом биш, аажмаар өөрчилнө.</p>
+                <ul class="rule-list">
+                  <li>Button hover</li>
+                  <li>Dropdown нээгдэх</li>
+                  <li>Card зөөлөн томрох</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 class="accent">2. Transform гэж юу вэ?</h3>
+                <p>Элементийг зөөх, эргүүлэх, томруулах, налуулахад ашиглана.</p>
+                <ul class="rule-list">
+                  <li>`translate()`</li>
+                  <li>`scale()`</li>
+                  <li>`rotate()`</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 class="yellow">3. Animation гэж юу вэ?</h3>
+                <p>Олон үе шаттай, автоматаар давтагдах хөдөлгөөнийг `@keyframes`-аар үүсгэнэ.</p>
+                <ul class="rule-list">
+                  <li>Loader</li>
+                  <li>Banner хөдөлгөөн</li>
+                  <li>Notification pulse</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Transition</span>
+            <div class="two-col">
+              <div>
+                <h2>Transition гэж юу вэ?</h2>
+                <p class="muted" style="font-size: 0.53em; line-height: 1.45">Нэг төлвөөс нөгөө төлөв рүү шилжихдээ property-нуудыг тодорхой хугацаанд зөөлөн өөрчлөх боломж.</p>
+                <ul class="property-list">
+                  <li><span class="sky">Яах гэж ашигладаг вэ?</span> Огцом өөрчлөлтийг багасгаж, илүү professional мэдрэмж өгнө.</li>
+                  <li><span class="sky">Ямар үед ажилладаг вэ?</span> Ихэвчлэн `:hover`, `:focus`, `:active`, class өөрчлөгдөх үед.</li>
+                </ul>
+                <div class="chip-row">
+                  <span class="chip">transition-property</span>
+                  <span class="chip">transition-duration</span>
+                  <span class="chip">transition-timing-function</span>
+                  <span class="chip">transition-delay</span>
+                </div>
+              </div>
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #fb7185"></span>
+                  <span class="dot" style="background: #fbbf24"></span>
+                  <span class="dot" style="background: #4ade80"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="scene">
+                    <div class="state-row">
+                      <div class="state-box">
+                        <h4>Transition-гүй</h4>
+                        <div class="demo-card-ui" style="transition: none">Огцом өөрчлөгдөнө</div>
+                      </div>
+                      <div class="state-box">
+                        <h4>Transition-той</h4>
+                        <div class="demo-card-ui">Hover хийж үз</div>
+                      </div>
+                    </div>
+                    <p class="label">Хулганаа аваачихад хэмжээ, сүүдэр, өнцөг аажмаар өөрчлөгдөнө.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Transition Syntax</span>
+            <div class="two-col">
+              <div>
+                <h2>`transition`<span style="font-size: 55px">-ийг яаж бичдэг вэ?</span></h2>
+                <p class="muted" style="font-size: 0.5em; line-height: 1.45">
+                  `transition` shorthand нь 4 үндсэн утга авдаг. Ихэвчлэн `property duration timing-function delay` гэсэн дарааллаар бичдэг.
+                </p>
+                <pre><code class="language-css">.button {
+  transition: transform 0.4s ease 0s;
+}
+
+.button:hover {
+  transform: translateY(-8px);
+}</code></pre>
+                <p class="code-note">`delay`-г алгасаж болно. Тэгвэл эхний 3 утга хамгийн түгээмэл хэрэглэгддэг.</p>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-card">
+                  <h3>property</h3>
+                  <p style="font-size: 16px !important; color: #d3d3d3">Ямар property аажмаар өөрчлөгдөх вэ гэдгийг заана. Жишээ нь: `transform`, `opacity`, `background-color`.</p>
+                </div>
+                <div class="mini-card">
+                  <h3>duration</h3>
+                  <p style="font-size: 16px !important; color: #d3d3d3">Хэдэн секунд эсвэл миллисекунд үргэлжлэхийг заана. Жишээ нь: `0.3s`, `500ms`.</p>
+                </div>
+                <div class="mini-card">
+                  <h3>timing-function</h3>
+                  <p style="font-size: 16px !important; color: #d3d3d3">Хөдөлгөөний хурдны хэмнэлийг заана. `ease`, `linear`, `ease-in`, `ease-out` гэх мэт.</p>
+                </div>
+                <div class="mini-card">
+                  <h3>delay</h3>
+                  <p style="font-size: 16px !important; color: #d3d3d3">Хөдөлгөөн эхлэхээс өмнө хэд хүлээхийг заана. Жишээ нь: `0.1s`, `200ms`.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Timing Function</span>
+            <div class="two-col">
+              <div>
+                <h2 style="font-size: 55px">`timing-function` гэж юу вэ?</h2>
+                <p class="muted" style="font-size: 20px !important; line-height: 1.45">
+                  Энэ нь transition-ийн нийт хугацааг өөрчлөхгүй. Харин тэр хугацаан дотор эхэндээ удаан явах уу, төгсгөлдөө саарах уу гэдэг хурдны curve-ийг шийддэг.
+                </p>
+                <pre><code class="language-css">.ball {
+  transition-property: transform;
+  transition-duration: 1.8s;
+}
+
+.linear { transition-timing-function: linear; }
+.ease { transition-timing-function: ease; }
+.ease-in { transition-timing-function: ease-in; }
+.ease-out { transition-timing-function: ease-out; }
+
+.lane:hover .ball {
+  transform: translateX(250px);
+}</code></pre>
+                <p class="code-note">Бүгд ижил 250px зай, ижил `1.8s` хугацаатай. Ялгаа нь зөвхөн хөдөлгөөний мэдрэмж.</p>
+              </div>
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #fb7185"></span>
+                  <span class="dot" style="background: #fbbf24"></span>
+                  <span class="dot" style="background: #4ade80"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="scene">
+                    <p class="label">`transition` нь шилжилт үүсгэнэ, `timing-function` нь шилжилтийн хэмнэлийг удирдана.</p>
+
+                    <div class="timing-demo">
+                      <div class="timing-track">
+                        <div class="timing-head">
+                          <span>`linear`</span>
+                          <span>эхнээсээ дуустал ижил хурд</span>
+                        </div>
+                        <div class="timing-lane">
+                          <div class="timing-ball linear"></div>
+                        </div>
+                      </div>
+                      <div class="timing-track">
+                        <div class="timing-head">
+                          <span>`ease`</span>
+                          <span>удаан эхэлж, дунд хурдлаад, зөөлөн дуусна</span>
+                        </div>
+                        <div class="timing-lane">
+                          <div class="timing-ball ease"></div>
+                        </div>
+                      </div>
+                      <div class="timing-track">
+                        <div class="timing-head">
+                          <span>`ease-in`</span>
+                          <span>эхэндээ удаан, дараа нь хурдтай</span>
+                        </div>
+                        <div class="timing-lane">
+                          <div class="timing-ball ease-in"></div>
+                        </div>
+                      </div>
+                      <div class="timing-track">
+                        <div class="timing-head">
+                          <span>`ease-out`</span>
+                          <span>эхэндээ хурдан, төгсгөлдөө саарна</span>
+                        </div>
+                        <div class="timing-lane">
+                          <div class="timing-ball ease-out"></div>
+                        </div>
+                      </div>
+                      <div class="timing-track">
+                        <div class="timing-head">
+                          <span>`cubic-bezier(...)`</span>
+                          <span>өөрсдөө хүссэн curve зурж болно</span>
+                        </div>
+                        <div class="timing-lane">
+                          <div class="timing-ball bezier"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Transform</span>
+            <h2>Transform гэж юу вэ?</h2>
+            <p class="muted" style="font-size: 0.5em; line-height: 1.42">
+              Элементийн байрлал, хэмжээ, эргэлт, өнцгийг өөрчилнө. Layout-ийг бүрэн эвдэхгүйгээр харагдах байдлыг өөрчлөхөд маш түгээмэл ашиглагддаг.
+            </p>
+            <div class="scene" style="margin-top: 16px">
+              <div class="transform-row">
+                <div class="transform-box">
+                  <h4>`translate()`</h4>
+                  <div class="shape translate-shape"></div>
+                  <div class="axis"></div>
+                </div>
+                <div class="transform-box">
+                  <h4>`scale()`</h4>
+                  <div class="shape scale-shape"></div>
+                  <p class="label">томруулна / жижгэрүүлнэ</p>
+                </div>
+                <div class="transform-box">
+                  <h4>`rotate()`</h4>
+                  <div class="shape rotate-shape"></div>
+                  <p class="label">эргүүлнэ</p>
+                </div>
+                <div class="transform-box">
+                  <h4>Хослуулж болно</h4>
+                  <div class="shape combo-shape"></div>
+                  <p class="label">translate + rotate + scale</p>
+                </div>
+              </div>
+            </div>
+            <div class="chip-row">
+              <span class="chip">card hover effect</span>
+              <span class="chip">tooltip position</span>
+              <span class="chip">icon rotate</span>
+              <span class="chip">zoom in / zoom out</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Transform Examples</span>
+            <h2>Transform function бүрийн жишээ</h2>
+
+            <div class="three-col">
+              <div class="card">
+                <h3 class="sky">`translateX()`</h3>
+                <pre><code class="language-css">.box {
+  transform: translateX(26px);
+}</code></pre>
+                <div class="scene" style="margin-top: 12px; padding: 14px">
+                  <div class="shape translate-shape" style="margin-top: 6px"></div>
+                  <p class="label">Баруун тийш зөөнө</p>
+                </div>
+              </div>
+              <div class="card">
+                <h3 class="accent">`scale()`</h3>
+                <pre><code class="language-css">.box {
+  transform: scale(1.28);
+}</code></pre>
+                <div class="scene" style="margin-top: 12px; padding: 14px">
+                  <div class="shape scale-shape" style="margin-top: 6px"></div>
+                  <p class="label">Хэмжээг томруулна</p>
+                </div>
+              </div>
+              <div class="card">
+                <h3 class="yellow">`rotate()`</h3>
+                <pre><code class="language-css">.box {
+  transform: rotate(28deg);
+}</code></pre>
+                <div class="scene" style="margin-top: 12px; padding: 14px">
+                  <div class="shape rotate-shape" style="margin-top: 6px"></div>
+                  <p class="label">Элементийг эргүүлнэ</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Animation</span>
+            <div class="two-col">
+              <div>
+                <h2>Animation гэж юу вэ?</h2>
+                <p class="muted" style="font-size: 0.52em; line-height: 1.45">
+                  Transition-оос ялгаатай нь заавал hover хэрэггүй. `@keyframes` ашиглаад хөдөлгөөний үе шатуудыг тодорхойлж, автоматаар ажиллуулж болно.
+                </p>
+                <ul class="property-list">
+                  <li><span class="sky">`animation-name`</span> аль keyframes ашиглах вэ?</li>
+                  <li><span class="sky">`animation-duration`</span> хэдэн секунд үргэлжлэх вэ?</li>
+                  <li><span class="sky">`animation-iteration-count`</span> хэд давтагдах вэ?</li>
+                  <li><span class="sky">`animation-direction`</span> буцаад тоглох уу?</li>
+                  <li><span class="sky">`animation-timing-function`</span> хурдны мэдрэмж.</li>
+                </ul>
+              </div>
+              <div>
+                <pre><code class="language-css">@keyframes floatCard {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.card {
+  animation: floatCard 2.6s ease-in-out infinite;
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Animation Example</span>
+            <div class="two-col">
+              <div>
+                <h2>`animation` ашигласан жишээ</h2>
+
+                <pre><code class="language-css">@keyframes floatCard {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.card {
+  animation: floatCard 2.6s ease-in-out infinite;
+}</code></pre>
+                <p class="code-note">`infinite` гэвэл animation зогсолтгүй давтагдана. `ease-in-out` нь дээш гарах, доош буух хөдөлгөөнийг зөөлөн болгоно.</p>
+              </div>
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #fb7185"></span>
+                  <span class="dot" style="background: #fbbf24"></span>
+                  <span class="dot" style="background: #4ade80"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="scene" style="text-align: center">
+                    <div class="floating-card"></div>
+                    <ul class="tiny-list" style="margin-top: 18px; color: #35526d">
+                      <li>`@keyframes` нь 0%, 50%, 100% үеийг зааж өгнө.</li>
+                      <li>`transform: translateY(...)` нь card-ийг дээш доош хөдөлгөнө.</li>
+                      <li>`animation` shorthand нь нэр, хугацаа, хэмнэл, давталтыг нэг мөрөнд өгнө.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Animation Demo</span>
+            <div class="browser-card">
+              <div class="browser-top">
+                <span class="dot" style="background: #fb7185"></span>
+                <span class="dot" style="background: #fbbf24"></span>
+                <span class="dot" style="background: #4ade80"></span>
+              </div>
+              <div class="browser-body">
+                <div class="scene">
+                  <div class="anim-row">
+                    <div class="anim-box">
+                      <h4>Loader</h4>
+                      <div class="loader"></div>
+                      <p class="label">`rotate()` + infinite</p>
+                    </div>
+                    <div class="anim-box">
+                      <h4>Floating Card</h4>
+                      <div class="floating-card"></div>
+                      <p class="label">дээш доош хөвнө</p>
+                    </div>
+                    <div class="anim-box">
+                      <h4>Notification Pulse</h4>
+                      <div class="pulse-ring"></div>
+                      <p class="label">анхаарал татна</p>
+                    </div>
+                  </div>
+                  <div class="state-box" style="margin-top: 14px">
+                    <h4>Timeline demo</h4>
+                    <div class="road">
+                      <div class="car"></div>
+                    </div>
+                    <p class="label">Animation нь олон алхамтай, давтагддаг хөдөлгөөнд тохиромжтой.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Ялгаа</span>
+            <h2 style="font-size: 50px">Transition vs Transform vs Animation</h2>
+            <div class="compare-grid" style="margin-top: 16px">
+              <div class="compare-cell">
+                <h3>Нэр</h3>
+                <p>Юу хийдэг?</p>
+              </div>
+              <div class="compare-cell">
+                <h3>Transition</h3>
+                <p>Төлөв өөрчлөгдөхөд property-г аажмаар шилжүүлнэ.</p>
+              </div>
+              <div class="compare-cell">
+                <h3>Transform</h3>
+                <p>Элементийг зөөх, эргүүлэх, томруулах зэрэг дүрсийн өөрчлөлт хийнэ.</p>
+              </div>
+              <div class="compare-cell">
+                <h3>Animation</h3>
+                <p>Keyframes-аар олон үе шаттай хөдөлгөөн үүсгэнэ.</p>
+              </div>
+
+              <div class="compare-cell">
+                <h3>Trigger</h3>
+                <p>Хэзээ эхлэх вэ?</p>
+              </div>
+              <div class="compare-cell">
+                <p>Hover, focus, click, class change.</p>
+              </div>
+              <div class="compare-cell">
+                <p>Өөрөө хөдөлгөөн биш, ихэвчлэн transition эсвэл animation-той хамт ажиллана.</p>
+              </div>
+              <div class="compare-cell">
+                <p>Автоматаар, эсвэл class нэмэгдэхэд эхэлж болно.</p>
+              </div>
+
+              <div class="compare-cell">
+                <h3>Жишээ</h3>
+                <p>Түгээмэл хэрэглээ</p>
+              </div>
+              <div class="compare-cell">
+                <p>Button hover smooth болох.</p>
+              </div>
+              <div class="compare-cell">
+                <p>Card томрох, icon эргэх.</p>
+              </div>
+              <div class="compare-cell">
+                <p>Loader, bounce, pulse, marquee.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Нэгтгэсэн Жишээ</span>
+            <div class="two-col">
+              <div>
+                <pre><code class="language-html">&lt;button class="buy-btn"&gt;Buy Now&lt;/button&gt;</code></pre>
+                <pre style="margin-top: 12px"><code class="language-css">.buy-btn {
+  padding: 16px 28px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: white;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.buy-btn:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 16px 24px rgba(37, 99, 235, 0.25);
+}</code></pre>
+              </div>
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #fb7185"></span>
+                  <span class="dot" style="background: #fbbf24"></span>
+                  <span class="dot" style="background: #4ade80"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="scene" style="text-align: center">
+                    <button class="demo-btn">Buy Now</button>
+                    <ul class="tiny-list" style="margin-top: 16px; color: #35526d">
+                      <li>`transform` нь button-ийг өргөнө.</li>
+                      <li>`transition` нь тэр хөдөлгөөнийг smooth болгоно.</li>
+                      <li>Хэрэв нэмээд `animation` өгвөл автоматаар савлаж ч болно.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <span class="tag-pill">Дүгнэлт</span>
+            <div class="three-col">
+              <div class="card">
+                <h3 class="sky">Transition</h3>
+                <p>Property өөрчлөлтийг зөөлөн болгоно.</p>
+              </div>
+              <div class="card">
+                <h3 class="accent">Transform</h3>
+                <p>Элементийн байрлал, хэмжээ, эргэлтийг өөрчилнө.</p>
+              </div>
+              <div class="card">
+                <h3 class="yellow">Animation</h3>
+                <p>Keyframes-аар автоматаар, олон шаттай хөдөлгөөн өгнө.</p>
+              </div>
+            </div>
+            <div class="mini-grid" style="margin-top: 16px">
+              <div class="mini-card">
+                <h3>Санахад амархан</h3>
+                <p>`transform` юу өөрчлөхийг, `transition` яаж зөөлрүүлэхийг, `animation` яаж амилуулахыг хариуцна.</p>
+              </div>
+              <div class="mini-card">
+                <h3>Хамгийн түгээмэл хослол</h3>
+                <p>`transition + transform` нь button, card, image hover дээр бараг үргэлж хэрэглэгддэг.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a href="/">
+      <img src="../logo-white.svg" width="180" style="position: absolute; top: 10px; left: 10px" />
+    </a>
+
+    <script src="../configs/dist/reveal.js"></script>
+    <script src="../configs/plugin/notes/notes.js"></script>
+    <script src="../configs/plugin/markdown/markdown.js"></script>
+    <script src="../configs/plugin/highlight/highlight.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

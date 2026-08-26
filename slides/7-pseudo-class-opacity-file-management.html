@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>Pseudo Class, File Management, Opacity, Comment</title>
+
+    <link rel="stylesheet" href="../configs/dist/reset.css" />
+    <link rel="stylesheet" href="../configs/dist/reveal.css" />
+    <link rel="stylesheet" href="../configs/dist/theme/black.css" />
+    <link rel="stylesheet" href="../configs/plugin/highlight/monokai.css" />
+    <style>
+      :root {
+        --bg-1: #08111f;
+        --bg-2: #123657;
+        --panel: rgba(8, 19, 36, 0.92);
+        --panel-soft: rgba(255, 255, 255, 0.07);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f7fbff;
+        --muted: #bfd3e6;
+        --sky: #7dd3fc;
+        --mint: #86efac;
+        --yellow: #fde68a;
+        --peach: #fdba74;
+        --rose: #fda4af;
+        --ink: #18314d;
+      }
+
+      .reveal {
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(125, 211, 252, 0.18), transparent 24%), radial-gradient(circle at bottom right, rgba(134, 239, 172, 0.12), transparent 22%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      }
+
+      .reveal .slides section,
+      .reveal .slides section section {
+        text-align: left;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        text-transform: none;
+        letter-spacing: -0.03em;
+      }
+
+      .reveal pre {
+        width: 100%;
+        margin: 0;
+        border-radius: 18px;
+        box-shadow: none;
+      }
+
+      .reveal pre code {
+        max-height: 250px;
+        padding: 12px !important;
+        font-size: 0.55em;
+        line-height: 1.42;
+      }
+
+      .lesson-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 20px 22px;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+      }
+
+      .compact {
+        padding: 18px 20px;
+      }
+
+      .tag-pill {
+        display: inline-block;
+        color: var(--sky);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        padding: 7px 12px;
+        font-size: 0.42em;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: 56px !important;
+        margin-bottom: 0.14em;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .intro-grid,
+      .two-col,
+      .practice-grid,
+      .mini-grid {
+        display: grid;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1.04fr 0.96fr;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mini-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 14px;
+      }
+
+      .practice-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card,
+      .demo-card,
+      .mini-card {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 14px 16px;
+      }
+
+      .card h3,
+      .demo-card h3,
+      .mini-card h3 {
+        margin: 0 0 8px;
+        font-size: 0.58em;
+      }
+
+      .card p,
+      .demo-card p,
+      .mini-card p,
+      .rule-list li,
+      .caption,
+      .small-note {
+        margin: 0;
+        font-size: 0.44em;
+        line-height: 1.42;
+      }
+
+      .rule-list {
+        list-style: none;
+        margin: 10px 0 0;
+        padding: 0;
+      }
+
+      .rule-list li + li {
+        margin-top: 6px;
+      }
+
+      .chip-row,
+      .label-row,
+      .keys {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .chip,
+      .badge,
+      .tiny-tag {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 0.4em;
+      }
+
+      .browser-card {
+        background: #f8fbff;
+        color: var(--ink);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .browser-top {
+        background: #dbe9f9;
+        padding: 10px 14px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .browser-body {
+        padding: 16px;
+      }
+
+      .hero-scene,
+      .ticket-scene,
+      .terminal-scene,
+      .opacity-scene,
+      .comment-scene {
+        border-radius: 18px;
+        background: linear-gradient(180deg, #edf8ff, #dff1ff);
+      }
+
+      .hero-scene {
+        min-height: 250px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .scene-box,
+      .ticket,
+      .terminal-box,
+      .ghost-card,
+      .shortcut {
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(24, 49, 77, 0.12);
+      }
+
+      .scene-box {
+        padding: 12px;
+      }
+
+      .scene-box h4,
+      .ticket h4,
+      .terminal-box h4,
+      .ghost-card h4,
+      .shortcut h4 {
+        margin: 0 0 8px;
+        font-size: 0.42em;
+        color: #224263;
+      }
+
+      .state-panel {
+        display: grid;
+        gap: 12px;
+      }
+
+      .state-button,
+      .state-input,
+      .state-card {
+        border-radius: 16px;
+        border: 1px solid rgba(24, 49, 77, 0.12);
+      }
+
+      .state-button {
+        padding: 14px 16px;
+        background: linear-gradient(135deg, #0ea5e9, #2563eb);
+        color: white;
+        font-size: 0.44em;
+        font-weight: 700;
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.22);
+      }
+
+      .state-button.hovered {
+        box-shadow: 0 16px 26px rgba(37, 99, 235, 0.3);
+      }
+
+      .state-button.active-demo {
+        box-shadow: 0 6px 12px rgba(37, 99, 235, 0.18);
+      }
+
+      .state-input {
+        padding: 12px 14px;
+        background: white;
+        color: #24425e;
+        font-size: 0.4em;
+      }
+
+      .state-input.focused {
+        border-color: #38bdf8;
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+      }
+
+      .state-card {
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.85);
+        font-size: 24px;
+      }
+
+      .state-card.has-badge {
+        border-color: rgba(251, 191, 36, 0.9);
+        box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.18);
+      }
+
+      .status-badge {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 6px 10px;
+        background: rgba(134, 239, 172, 0.22);
+        border-radius: 999px;
+        font-size: 0.34em;
+        font-weight: 700;
+        color: #0f5132;
+      }
+
+      .ticket-scene {
+        min-height: 220px;
+        padding: 14px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .ticket {
+        padding: 14px;
+      }
+
+      .ticket.active {
+        box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.4);
+      }
+
+      .ticket-tag {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 0.33em;
+        font-weight: 800;
+        margin-top: 10px;
+      }
+
+      .tag-off {
+        background: #e2e8f0;
+        color: #475569;
+      }
+
+      .tag-on {
+        background: #fde68a;
+        color: #854d0e;
+      }
+
+      .tree,
+      .command-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .tree-item,
+      .cmd-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #24425e;
+        background: rgba(125, 211, 252, 0.12);
+        border-radius: 12px;
+        padding: 8px 10px;
+        font-size: 0.38em;
+      }
+
+      .tree-item.indent-1 {
+        margin-left: 18px;
+      }
+
+      .folder-yellow {
+        background: rgba(253, 230, 138, 0.82);
+      }
+
+      .folder-green {
+        background: rgba(134, 239, 172, 0.75);
+      }
+
+      .folder-blue {
+        background: rgba(125, 211, 252, 0.8);
+      }
+
+      .folder-rose {
+        background: rgba(253, 164, 175, 0.72);
+      }
+
+      .terminal-scene {
+        min-height: 252px;
+        padding: 14px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .terminal-box {
+        padding: 12px;
+      }
+
+      .prompt {
+        margin-top: 8px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #0f172a;
+        color: #dbeafe;
+        font-size: 0.36em;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        line-height: 1.5;
+      }
+
+      .cmd-name {
+        min-width: 66px;
+        font-weight: 800;
+        color: #0f4c81;
+      }
+
+      .opacity-scene {
+        min-height: 240px;
+        padding: 16px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .ghost-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .ghost-card {
+        padding: 14px;
+        min-height: 180px;
+      }
+
+      .poster {
+        margin-top: 12px;
+        border-radius: 18px;
+        min-height: 108px;
+        display: flex;
+        align-items: end;
+        justify-content: start;
+        padding: 12px;
+        color: white;
+        font-size: 0.45em;
+        font-weight: 800;
+        background: linear-gradient(135deg, #14b8a6, #2563eb);
+      }
+
+      .poster.faded {
+        opacity: 0.38;
+      }
+
+      .watermark {
+        position: absolute;
+        right: 18px;
+        bottom: 14px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.7);
+        color: #31506d;
+        font-size: 0.34em;
+        font-weight: 800;
+      }
+
+      .comment-scene {
+        min-height: 240px;
+        padding: 16px;
+        display: grid;
+        grid-template-columns: 1fr 0.92fr;
+        gap: 12px;
+      }
+
+      .shortcut {
+        padding: 12px;
+        color: var(--ink);
+      }
+
+      .keys {
+        justify-content: center;
+        margin: 18px 0 10px;
+      }
+
+      .key {
+        min-width: 58px;
+        padding: 12px 10px;
+        border-radius: 14px;
+        background: #eff6ff;
+        border: 2px solid #bfdbfe;
+        text-align: center;
+        font-size: 0.46em;
+        font-weight: 800;
+      }
+
+      .plus {
+        color: #41627f;
+        font-size: 0.56em;
+        font-weight: 800;
+      }
+
+      .note-card {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(253, 230, 138, 0.34);
+        color: #664d03;
+        font-size: 0.36em;
+        font-weight: 700;
+      }
+
+      .center {
+        text-align: center !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">HTML + CSS + Terminal</div>
+            <h1 class="hero-title">Pseudo class, `:has`, <br />file management, `opacity`, comment</h1>
+            <div class="intro-grid">
+              <div>
+                <p class="muted" style="font-size: 0.54em; line-height: 1.45">Вэбээ илүү амьд, илүү цэвэр, илүү эмхтэй болгох жижиг чадварууд.</p>
+                <div class="chip-row" style="margin-top: 14px">
+                  <div class="chip">`:active`</div>
+                  <div class="chip">`:focus`</div>
+                  <div class="chip">`:has()`</div>
+                  <div class="chip">`pwd cd ls`</div>
+                  <div class="chip">`opacity: 0.4`</div>
+                  <div class="chip">`Command + /`</div>
+                </div>
+              </div>
+
+              <div class="browser-card">
+                <div class="browser-top">
+                  <span class="dot" style="background: #ff7b7b"></span>
+                  <span class="dot" style="background: #ffd86b"></span>
+                  <span class="dot" style="background: #7be495"></span>
+                </div>
+                <div class="browser-body">
+                  <div class="hero-scene">
+                    <div class="scene-box">
+                      <h4>Pseudo class</h4>
+                      <div class="state-panel">
+                        <div class="state-button hovered">`:hover` effect</div>
+                        <div class="state-input focused">`:focus` input</div>
+                        <div class="state-card has-badge">
+                          Card state
+                          <div class="status-badge">`:has(.vip)`</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="scene-box">
+                      <h4>Folder idea</h4>
+                      <div class="tree">
+                        <div class="tree-item folder-yellow">project</div>
+                        <div class="tree-item indent-1 folder-green">css</div>
+                        <div class="tree-item indent-1 folder-blue">images</div>
+                        <div class="tree-item indent-1 folder-rose">js</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">1. Pseudo class</div>
+            <div class="two-col">
+              <div class="card">
+                <h3 style="color: var(--mint)">Их ашиглагддаг төлөвүүд</h3>
+                <p>Элемент ямар төлөвт орсныг CSS-ээр барьж style хийдэг.</p>
+                <ul class="rule-list">
+                  <li>`:hover` = дээр нь очиход, өмнө нь дэлгэрэнгүй үзсэн</li>
+                  <li>`:active` = дарж байх мөчид</li>
+                  <li>`:focus` = input, button сонгогдоход</li>
+                  <li>`:has()` = доторх element-ээс нь хамаарч parent-ийг style хийнэ</li>
+                </ul>
+                <pre style="margin-top: 12px"><code class="hljs css" data-trim data-line-numbers>
+.menu-item:hover {
+  color: tomato;
+}
+
+.btn:active {
+  background: #1d4ed8;
+}
+
+input:focus {
+  outline: 3px solid skyblue;
+}
+                </code></pre>
+              </div>
+
+              <div class="demo-card">
+                <h3 style="color: var(--sky)">Зурган жишээ</h3>
+                <div class="scene-box" style="background: linear-gradient(180deg, #edf8ff, #dff1ff); margin-top: 10px">
+                  <div style="padding: 18px; background: white; border-radius: 18px">
+                    <div style="font-size: 0.5em; font-weight: 800; color: #17304d">State example</div>
+                    <div class="state-panel" style="margin-top: 12px">
+                      <div class="state-button">`:hover`-ийг өмнө үзсэн</div>
+                      <div class="state-input focused">`:focus` үед хүрээ тодорно</div>
+                    </div>
+                    <div class="small-note" style="margin-top: 14px; color: #4b647e">`active`, `focus`, `has` нь UI-ийн төлөвийг маш ойлгомжтой болгодог.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">2. `:has()`</div>
+            <div class="two-col">
+              <div class="card">
+                <h3 style="color: var(--yellow)">`:has()` гэж юу вэ?</h3>
+                <p>Дотор нь ямар нэг зүйл байвал parent-ийг style хийнэ.</p>
+                <ul class="rule-list">
+                  <li>Parent-аа "ухаалаг" болгоно</li>
+                  <li>Checkbox сонгогдсон эсэхийг гаднаас нь харна</li>
+                  <li>Card дотор `img` байвал хүрээ өгөхөд тохиромжтой</li>
+                </ul>
+                <pre style="margin-top: 12px"><code class="hljs css" data-trim data-line-numbers>
+.ticket:has(.vip) {
+  outline: 4px solid gold;
+}
+                </code></pre>
+              </div>
+
+              <div class="demo-card">
+                <h3 style="color: var(--rose)">`:has()` demo</h3>
+                <div class="ticket-scene" style="margin-top: 10px">
+                  <div class="ticket">
+                    <h4>Regular ticket</h4>
+                    <p class="caption">VIP tag алга.</p>
+                    <div class="ticket-tag tag-off">normal</div>
+                  </div>
+                  <div class="ticket active">
+                    <h4>Concert ticket</h4>
+                    <p class="caption">Дотор нь `.vip` байгааг `:has()`-аар шалгаж болно.</p>
+                    <div class="ticket-tag tag-on">.vip</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">3. Folder Structure &amp; Commands</div>
+
+            <div class="demo-card">
+              <h3 style="color: var(--sky)">Terminal дээр</h3>
+              <div class="terminal-scene" style="margin-top: 10px">
+                <div class="terminal-box">
+                  <h4>Түгээмэл command</h4>
+                  <div class="command-list">
+                    <div class="cmd-row"><span class="cmd-name">`pwd`</span><span>хаана байгаагаа харна</span></div>
+                    <div class="cmd-row"><span class="cmd-name">`ls`</span><span>доторх файлуудаа харна</span></div>
+                    <div class="cmd-row"><span class="cmd-name">`cd`</span><span>өөр folder руу орно</span></div>
+                    <div class="cmd-row"><span class="cmd-name">`mkdir`</span><span>шинэ folder үүсгэнэ</span></div>
+                    <div class="cmd-row"><span class="cmd-name">`touch`</span><span>шинэ file үүсгэнэ</span></div>
+                  </div>
+                </div>
+                <div class="terminal-box">
+                  <h4>Жишээ</h4>
+                  <div class="prompt">$ pwd /Users/student/project $ mkdir images $ cd images $ touch logo.png $ ls logo.png</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mini-grid">
+              <div class="mini-card">
+                <h3 style="color: var(--mint)">Сайн нэр</h3>
+                <p>`profile-card.png`</p>
+              </div>
+              <div class="mini-card">
+                <h3 style="color: var(--rose)">Будлиантай нэр</h3>
+                <p>`final final new 2.png`</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">4. Opacity</div>
+            <div class="two-col">
+              <div class="card">
+                <h3 style="color: var(--mint)">`opacity`</h3>
+                <p>Элемент хэр тод, хэр бүдэг харагдахыг удирдана.</p>
+                <pre style="margin-top: 12px"><code class="hljs css" data-trim data-line-numbers>
+.ghost {
+  opacity: 0.38;
+}
+                </code></pre>
+                <ul class="rule-list">
+                  <li>`1` = бүрэн тод</li>
+                  <li>`0.5` = хагас бүдэг</li>
+                  <li>`0` = харагдахгүй</li>
+                </ul>
+              </div>
+
+              <div class="demo-card">
+                <h3 style="color: var(--sky)">Зурган жишээ</h3>
+                <div class="opacity-scene" style="margin-top: 10px">
+                  <div class="ghost-row">
+                    <div class="ghost-card">
+                      <h4>Opacity 1</h4>
+                      <div class="poster">Full power poster</div>
+                    </div>
+                    <div class="ghost-card">
+                      <h4>Opacity 0.38</h4>
+                      <div class="poster faded">Ghost poster</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">5. Comment</div>
+            <div class="two-col">
+              <div class="card">
+                <h3 style="color: var(--yellow)">Comment яагаад хэрэгтэй вэ?</h3>
+                <p>Кодоо устгахгүйгээр түр унтраана, эсвэл тайлбар үлдээнэ.</p>
+                <pre style="margin-top: 10px"><code class="hljs css" data-trim data-line-numbers>
+.card {
+  background: white;
+  /* opacity: 0.3; */
+}
+                </code></pre>
+                <pre style="margin-top: 10px"><code class="hljs html" data-trim data-line-numbers>
+&lt;!-- Header starts here --&gt;
+                </code></pre>
+              </div>
+
+              <div class="demo-card">
+                <h3 style="color: var(--rose)">Shortcut</h3>
+                <div class="comment-scene" style="margin-top: 10px">
+                  <div class="shortcut">
+                    <h4>Mac</h4>
+                    <div class="keys">
+                      <div class="key">Command</div>
+                      <div class="plus">+</div>
+                      <div class="key">/</div>
+                    </div>
+                    <p class="center" style="font-size: 0.38em; color: #4b647e">Сонгосон мөрийг comment эсвэл uncomment хийнэ.</p>
+                  </div>
+                  <div class="shortcut">
+                    <h4>Хэзээ ашиглах вэ?</h4>
+                    <div class="tree">
+                      <div class="tree-item">Шинэ style туршихдаа</div>
+                      <div class="tree-item">Алдаа хайхдаа</div>
+                      <div class="tree-item">Багийн хүнд note үлдээхдээ</div>
+                    </div>
+                    <div class="note-card">Түр нуухдаа comment, бүр мөсөн хэрэггүй бол delete.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card compact">
+            <div class="tag-pill">6. Quick Practice</div>
+            <div class="practice-grid">
+              <div class="mini-card">
+                <h3 style="color: var(--mint)">1</h3>
+                <p>Button эсвэл input дээр `:active` / `:focus` style хий.</p>
+              </div>
+              <div class="mini-card">
+                <h3 style="color: var(--yellow)">2</h3>
+                <p>`mkdir css` ба `touch style.css` гэж турш.</p>
+              </div>
+              <div class="mini-card">
+                <h3 style="color: var(--sky)">3</h3>
+                <p>Зураг дээр `opacity: 0.6` тавьж ялгааг хар.</p>
+              </div>
+              <div class="mini-card">
+                <h3 style="color: var(--rose)">4</h3>
+                <p>`:has(.active)` туршаад нэг мөрөө `Command + /`-оор comment хий.</p>
+              </div>
+            </div>
+
+            <pre style="margin-top: 16px"><code class="hljs css" data-trim data-line-numbers>
+.btn:active { background: #1d4ed8; }
+.input:focus { outline: 3px solid skyblue; }
+.list:has(.active) { border-color: gold; }
+.ghost { opacity: 0.6; }
+/* Try turning this line off */
+            </code></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a href="/">
+      <img src="../logo-white.svg" width="200" style="position: absolute; top: 10px; left: 10px" alt="Pinecone Academy" />
+    </a>
+
+    <script src="../configs/dist/reveal.js"></script>
+    <script src="../configs/plugin/notes/notes.js"></script>
+    <script src="../configs/plugin/markdown/markdown.js"></script>
+    <script src="../configs/plugin/highlight/highlight.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

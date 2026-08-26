@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>Flexbox Intro</title>
+
+    <link rel="stylesheet" href="../configs/dist/reset.css" />
+    <link rel="stylesheet" href="../configs/dist/reveal.css" />
+    <link rel="stylesheet" href="../configs/dist/theme/black.css" />
+    <link rel="stylesheet" href="../configs/plugin/highlight/monokai.css" />
+    <style>
+      :root {
+        --bg-1: #081826;
+        --bg-2: #153651;
+        --panel: rgba(6, 18, 30, 0.9);
+        --panel-soft: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f5fbff;
+        --muted: #bad0e3;
+        --mint: #8cf3c5;
+        --sky: #6fd3ff;
+        --peach: #ffbe8f;
+        --yellow: #ffe680;
+        --pink: #ff88b1;
+      }
+
+      .reveal {
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(111, 211, 255, 0.18), transparent 24%), radial-gradient(circle at bottom right, rgba(140, 243, 197, 0.14), transparent 22%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      }
+
+      .reveal .slides section,
+      .reveal .slides section section {
+        text-align: left;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        text-transform: none;
+        letter-spacing: -0.03em;
+      }
+
+      .reveal pre {
+        width: 100%;
+        margin: 0;
+        border-radius: 20px;
+        box-shadow: none;
+      }
+
+      .reveal pre code {
+        max-height: 420px;
+        padding: 16px !important;
+        font-size: 0.68em;
+        line-height: 1.5;
+      }
+
+      .hero-title {
+        font-size: 70px;
+        line-height: 1.03;
+        margin-bottom: 0.18em;
+      }
+
+      .accent {
+        color: var(--mint);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .center {
+        text-align: center !important;
+      }
+
+      .lesson-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+      }
+
+      .lesson-card.compact {
+        padding: 22px;
+      }
+
+      .tag-pill,
+      .mini-card,
+      .property-card,
+      .axis-card,
+      .browser-card,
+      .code-callout {
+        border: 1px solid var(--line);
+      }
+
+      .tag-pill {
+        display: inline-block;
+        color: var(--sky);
+        background: rgba(255, 255, 255, 0.06);
+        padding: 8px 14px;
+        font-size: 0.5em;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .two-col.equal {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card-grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mini-card,
+      .property-card,
+      .axis-card,
+      .code-callout {
+        background: var(--panel-soft);
+        border-radius: 22px;
+        padding: 16px 18px;
+      }
+
+      .mini-card h4,
+      .property-card h4,
+      .axis-card h4 {
+        margin: 0 0 10px;
+        font-size: 0.6em;
+      }
+
+      .mini-card p,
+      .property-card p,
+      .axis-card p,
+      .code-callout p {
+        font-size: 0.5em;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .rule-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 0.58em;
+        line-height: 1.6;
+      }
+
+      .rule-list li {
+        margin-bottom: 10px;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .chip {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-size: 0.48em;
+      }
+
+      .visual-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .visual-card {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 14px;
+      }
+
+      .visual-card h4 {
+        font-size: 0.52em;
+        margin: 12px 0 0;
+      }
+
+      .visual-card p {
+        font-size: 0.44em;
+        color: var(--muted);
+        margin: 6px 0 0;
+        line-height: 1.4;
+      }
+
+      .mini-demo {
+        height: 92px;
+        border-radius: 18px;
+        padding: 10px;
+        display: flex;
+        gap: 8px;
+        background: linear-gradient(135deg, rgba(111, 211, 255, 0.14), rgba(140, 243, 197, 0.14));
+      }
+
+      .mini-demo.centered {
+        justify-content: center;
+        align-items: center;
+      }
+
+      .mini-demo.spaced {
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .mini-demo.wrapped {
+        flex-wrap: wrap;
+        align-content: flex-start;
+      }
+
+      .mini-demo.reordered {
+        align-items: center;
+      }
+
+      .mini-box {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+      }
+
+      .mini-box.a {
+        background: var(--mint);
+      }
+
+      .mini-box.b {
+        background: var(--sky);
+      }
+
+      .mini-box.c {
+        background: var(--peach);
+      }
+
+      .mini-box.d {
+        background: var(--yellow);
+      }
+
+      .mini-box.tall {
+        height: 40px;
+      }
+
+      .mini-box.order-first {
+        order: -1;
+      }
+
+      .direction-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .direction-card {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 16px;
+      }
+
+      .direction-card h4 {
+        margin: 0 0 12px;
+        font-size: 0.58em;
+      }
+
+      .direction-demo {
+        min-height: 130px;
+        border-radius: 18px;
+        padding: 14px;
+        display: flex;
+        gap: 10px;
+        background: linear-gradient(135deg, rgba(111, 211, 255, 0.14), rgba(140, 243, 197, 0.14));
+      }
+
+      .direction-demo.column {
+        flex-direction: column;
+      }
+
+      .direction-demo.row-reverse {
+        flex-direction: row-reverse;
+      }
+
+      .direction-demo.column-reverse {
+        flex-direction: column-reverse;
+      }
+
+      .direction-item {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 0.56em;
+        font-weight: 700;
+        color: #17304d;
+      }
+
+      .direction-item.one {
+        background: var(--mint);
+      }
+
+      .direction-item.two {
+        background: var(--sky);
+      }
+
+      .direction-item.three {
+        background: var(--peach);
+      }
+
+      .direction-item.four {
+        background: var(--yellow);
+      }
+
+      .positioning-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .position-card {
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 16px;
+      }
+
+      .position-card h4 {
+        margin: 0 0 8px;
+        font-size: 0.6em;
+      }
+
+      .position-card p {
+        margin: 0 0 14px;
+        font-size: 0.48em;
+        color: var(--muted);
+      }
+
+      .position-demo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .position-demo-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 10px;
+      }
+
+      .position-demo-card h5 {
+        margin: 0 0 8px;
+        font-size: 0.42em;
+        color: var(--sky);
+      }
+
+      .position-demo {
+        height: 92px;
+        border-radius: 14px;
+        padding: 10px;
+        display: flex;
+        gap: 8px;
+        background: linear-gradient(135deg, rgba(111, 211, 255, 0.14), rgba(140, 243, 197, 0.14));
+      }
+
+      .position-demo.justify-start {
+        justify-content: flex-start;
+        align-items: center;
+      }
+
+      .position-demo.justify-center {
+        justify-content: center;
+        align-items: center;
+      }
+
+      .position-demo.justify-end {
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .position-demo.justify-between {
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .position-demo.align-start {
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .position-demo.align-center {
+        justify-content: center;
+        align-items: center;
+      }
+
+      .position-demo.align-end {
+        justify-content: center;
+        align-items: flex-end;
+      }
+
+      .position-demo.align-stretch {
+        justify-content: center;
+        align-items: stretch;
+      }
+
+      .position-demo-item {
+        width: 22px;
+        min-height: 22px;
+        border-radius: 8px;
+      }
+
+      .position-demo-item.a {
+        background: var(--mint);
+      }
+
+      .position-demo-item.b {
+        background: var(--sky);
+      }
+
+      .position-demo-item.c {
+        background: var(--peach);
+      }
+
+      .position-demo.align-stretch .position-demo-item {
+        height: auto;
+      }
+
+      .axis-diagram {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .axis-box {
+        position: relative;
+        height: 200px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(111, 211, 255, 0.12), rgba(140, 243, 197, 0.12));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .axis-label {
+        position: absolute;
+        font-size: 0.42em;
+        color: var(--text);
+        background: rgba(8, 24, 38, 0.85);
+        padding: 6px 10px;
+        border-radius: 999px;
+      }
+
+      .axis-main {
+        left: 12px;
+        top: 16px;
+      }
+
+      .axis-cross {
+        right: 12px;
+        bottom: 16px;
+      }
+
+      .axis-line-horizontal,
+      .axis-line-vertical {
+        position: absolute;
+        background: var(--yellow);
+      }
+
+      .axis-line-horizontal {
+        height: 4px;
+        left: 20px;
+        right: 20px;
+        top: 96px;
+      }
+
+      .axis-line-vertical {
+        width: 4px;
+        top: 20px;
+        bottom: 20px;
+        left: 96px;
+      }
+
+      .axis-item {
+        position: absolute;
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 0.5em;
+        color: #17304d;
+        font-weight: 700;
+      }
+
+      .axis-item.one {
+        background: #8cf3c5;
+        left: 24px;
+        top: 75px;
+      }
+
+      .axis-item.two {
+        background: #6fd3ff;
+        left: 84px;
+        top: 75px;
+      }
+
+      .axis-item.three {
+        background: #ffbe8f;
+        left: 144px;
+        top: 75px;
+      }
+
+      .axis-item.vertical.one {
+        top: 24px;
+        left: 75px;
+      }
+
+      .axis-item.vertical.two {
+        top: 84px;
+        left: 75px;
+      }
+
+      .axis-item.vertical.three {
+        top: 144px;
+        left: 75px;
+      }
+
+      .browser-card {
+        background: #f8fbff;
+        color: #17304d;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .browser-top {
+        background: #d9e9fb;
+        padding: 12px 16px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .browser-body {
+        padding: 20px;
+      }
+
+      .demo-row {
+        display: flex;
+        gap: 10px;
+        padding: 14px;
+        background: linear-gradient(135deg, #eaf7ff, #f3ffe8);
+        border-radius: 18px;
+        min-height: 120px;
+        align-items: center;
+      }
+
+      .demo-row.column {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .demo-item {
+        min-width: 48px;
+        min-height: 48px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        font-size: 0.58em;
+        font-weight: 700;
+      }
+
+      .demo-item.a {
+        background: #8cf3c5;
+      }
+
+      .demo-item.b {
+        background: #6fd3ff;
+      }
+
+      .demo-item.c {
+        background: #ffbe8f;
+      }
+
+      .demo-item.d {
+        background: #ffe680;
+      }
+
+      .property-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.48em;
+        margin-top: 10px;
+      }
+
+      .property-table th,
+      .property-table td {
+        border-bottom: 1px solid var(--line);
+        padding: 10px 8px;
+        vertical-align: top;
+      }
+
+      .property-table th {
+        color: var(--sky);
+        font-weight: 700;
+      }
+
+      .visual-shot,
+      .practice-shot {
+        width: 100%;
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+      }
+
+      .practice-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .practice-grid img {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .step-list {
+        font-size: 0.58em;
+        line-height: 1.65;
+        margin: 12px 0 0;
+      }
+
+      .step-list li {
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">CSS Layout</div>
+            <h1 class="hero-title">Flexbox гэж юу вэ?</h1>
+            <div class="two-col">
+              <div>
+                <p style="font-size: 0.72em; line-height: 1.5">
+                  <span class="accent">Flexbox</span> нь элементүүдийг нэг мөр эсвэл нэг багана дотор <strong>хялбархан байрлуулах</strong>, <strong>зай тэнцүү хуваарилах</strong>,
+                  <strong>төвд оруулах</strong>, <strong>дарааллыг өөрчлөх</strong> зориулалттай layout систем.
+                </p>
+              </div>
+              <div class="browser-card">
+                <div class="browser-top">
+                  <div class="dot" style="background: #ff7b7b"></div>
+                  <div class="dot" style="background: #ffd86b"></div>
+                  <div class="dot" style="background: #7ee081"></div>
+                </div>
+                <div class="browser-body">
+                  <div class="demo-row">
+                    <div class="demo-item a">1</div>
+                    <div class="demo-item b">2</div>
+                    <div class="demo-item c">3</div>
+                    <div class="demo-item d">4</div>
+                  </div>
+                  <p style="font-size: 0.5em; margin-top: 14px">Container нь хүүхэд element-үүдээ автоматаар нэг чиглэлд жагсааж, байрлалыг нь удирдана.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Яагаад Ашиглах Вэ?</div>
+            <h2>Flexbox юунд хэрэгтэй вэ?</h2>
+            <div class="visual-grid">
+              <div class="visual-card">
+                <div class="mini-demo centered">
+                  <div class="mini-box a"></div>
+                </div>
+                <h4 style="color: var(--mint)">Center хийх</h4>
+                <p>Голдоо амархан байрлуулна</p>
+              </div>
+              <div class="visual-card">
+                <div class="mini-demo spaced">
+                  <div class="mini-box a"></div>
+                  <div class="mini-box b"></div>
+                  <div class="mini-box c"></div>
+                </div>
+                <h4 style="color: var(--sky)">Зай тараах</h4>
+                <p>Item хоорондын зайг удирдана</p>
+              </div>
+              <div class="visual-card">
+                <div class="mini-demo wrapped">
+                  <div class="mini-box a"></div>
+                  <div class="mini-box b"></div>
+                  <div class="mini-box c"></div>
+                  <div class="mini-box d"></div>
+                  <div class="mini-box a"></div>
+                </div>
+                <h4 style="color: var(--peach)">Wrap хийх</h4>
+                <p>Багтахгүй бол дараагийн мөр рүү орно</p>
+              </div>
+              <div class="visual-card">
+                <div class="mini-demo reordered">
+                  <div class="mini-box a"></div>
+                  <div class="mini-box b order-first"></div>
+                  <div class="mini-box c tall"></div>
+                </div>
+                <h4 style="color: var(--yellow)">Item удирдах</h4>
+                <p>Order, өндөр, байрлалыг өөрчилж болно</p>
+              </div>
+            </div>
+            <p class="muted" style="font-size: 0.52em; margin-top: 18px">Жишээ: navbar, card row, gallery, button group.</p>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Main Axis & Cross Axis</div>
+            <h2 style="font-size: 60px">Flexbox-ийн хамгийн чухал ойлголт</h2>
+            <div class="axis-diagram">
+              <div class="axis-card">
+                <h4 style="color: var(--mint)">Row үед</h4>
+                <p>Main axis нь зүүнээс баруун, cross axis нь дээрээс доош явна.</p>
+                <div class="axis-box" style="margin-top: 14px">
+                  <div class="axis-line-horizontal"></div>
+                  <div class="axis-line-vertical"></div>
+                  <div class="axis-label axis-main">Main axis</div>
+                  <div class="axis-label axis-cross">Cross axis</div>
+                  <div class="axis-item one">1</div>
+                  <div class="axis-item two">2</div>
+                  <div class="axis-item three">3</div>
+                </div>
+              </div>
+              <div class="axis-card">
+                <h4 style="color: var(--sky)">Column үед</h4>
+                <p>Main axis нь дээрээс доош, cross axis нь зүүнээс баруун болно.</p>
+                <div class="axis-box" style="margin-top: 14px">
+                  <div class="axis-line-vertical"></div>
+                  <div class="axis-line-horizontal"></div>
+                  <div class="axis-label axis-main">Main axis</div>
+                  <div class="axis-label axis-cross">Cross axis</div>
+                  <div class="axis-item vertical one">1</div>
+                  <div class="axis-item vertical two">2</div>
+                  <div class="axis-item vertical three">3</div>
+                </div>
+              </div>
+            </div>
+            <div class="chip-row">
+              <div class="chip"><code>justify-content</code> = main axis дагуу</div>
+              <div class="chip"><code>align-items</code> = cross axis дагуу</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Flex Container Эхлүүлэх</div>
+            <div class="two-col equal">
+              <pre><code class="hljs css" data-trim data-line-numbers>
+.container {
+  display: flex;
+}
+              </code></pre>
+              <div class="code-callout">
+                <h3 style="margin-top: 0">Юу өөрчлөгдөх вэ?</h3>
+                <ul class="rule-list">
+                  <li><strong>Container</strong> нь flex container болно.</li>
+                  <li>Доторх хүүхдүүд нь <strong>flex item</strong> болно.</li>
+                  <li>Default чиглэл нь <code>row</code> буюу нэг мөр.</li>
+                  <li>Хүүхдүүдийн өргөн, зай, байрлалд flex property-ууд нөлөөлж эхэлнэ.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Flex Direction</div>
+            <!-- <h2 style="font-size: 60px"><code>flex-direction</code>: item-ууд ямар чиглэлд жагсах вэ?</h2> -->
+            <div class="direction-grid">
+              <div class="direction-card">
+                <h4 style="color: var(--mint)"><code>row</code> (default)</h4>
+                <div class="direction-demo">
+                  <div class="direction-item one">1</div>
+                  <div class="direction-item two">2</div>
+                  <div class="direction-item three">3</div>
+                  <div class="direction-item four">4</div>
+                </div>
+              </div>
+              <div class="direction-card">
+                <h4 style="color: var(--sky)"><code>column</code></h4>
+                <div class="direction-demo column">
+                  <div class="direction-item one">1</div>
+                  <div class="direction-item two">2</div>
+                  <div class="direction-item three">3</div>
+                  <div class="direction-item four">4</div>
+                </div>
+              </div>
+              <div class="direction-card">
+                <h4 style="color: var(--peach)"><code>row-reverse</code></h4>
+                <div class="direction-demo row-reverse">
+                  <div class="direction-item one">1</div>
+                  <div class="direction-item two">2</div>
+                  <div class="direction-item three">3</div>
+                  <div class="direction-item four">4</div>
+                </div>
+              </div>
+              <div class="direction-card">
+                <h4 style="color: var(--yellow)"><code>column-reverse</code></h4>
+                <div class="direction-demo column-reverse">
+                  <div class="direction-item one">1</div>
+                  <div class="direction-item two">2</div>
+                  <div class="direction-item three">3</div>
+                  <div class="direction-item four">4</div>
+                </div>
+              </div>
+            </div>
+            <div class="chip-row">
+              <div class="chip"><code>row</code> = default</div>
+              <div class="chip">Direction солигдоход main axis бас солигдоно</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Direction Visual</div>
+            <div class="two-col">
+              <div>
+                <h3>Чиглэлийн ялгааг зургаар харъя</h3>
+                <ul class="rule-list" style="margin-top: 14px">
+                  <li><code>row</code> болон <code>column</code> нь хамгийн түгээмэл.</li>
+                  <li><code>reverse</code> хувилбарууд нь зөвхөн харагдах дарааллыг урвуулна.</li>
+                  <li>Direction солигдоход <code>justify-content</code> ба <code>align-items</code>-ийн нөлөөлөх чиглэл өөрчлөгдөнө.</li>
+                </ul>
+              </div>
+              <div>
+                <img class="visual-shot" src="./images/flexbox-direction.png" alt="Flex direction visual examples" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Positioning</div>
+            <h2><code>justify-content</code> ба <code>align-items</code></h2>
+            <p class="muted" style="font-size: 0.58em; max-width: 780px"><code>justify-content</code> нь item-уудыг мөр дагуу хөдөлгөнө, <code>align-items</code> нь хөндлөн чиглэлд тэгшлэнэ.</p>
+            <div class="positioning-grid">
+              <div class="position-card">
+                <h4 style="color: var(--mint)"><code>justify-content</code></h4>
+                <p>Main axis дагуу item-уудын зай, байрлалыг өөрчилнө.</p>
+                <div class="position-demo-grid">
+                  <div class="position-demo-card">
+                    <h5><code>flex-start</code></h5>
+                    <div class="position-demo justify-start">
+                      <div class="position-demo-item a"></div>
+                      <div class="position-demo-item b"></div>
+                      <div class="position-demo-item c"></div>
+                    </div>
+                  </div>
+                  <div class="position-demo-card">
+                    <h5><code>center</code></h5>
+                    <div class="position-demo justify-center">
+                      <div class="position-demo-item a"></div>
+                      <div class="position-demo-item b"></div>
+                      <div class="position-demo-item c"></div>
+                    </div>
+                  </div>
+                  <div class="position-demo-card">
+                    <h5><code>flex-end</code></h5>
+                    <div class="position-demo justify-end">
+                      <div class="position-demo-item a"></div>
+                      <div class="position-demo-item b"></div>
+                      <div class="position-demo-item c"></div>
+                    </div>
+                  </div>
+                  <div class="position-demo-card">
+                    <h5><code>space-between</code></h5>
+                    <div class="position-demo justify-between">
+                      <div class="position-demo-item a"></div>
+                      <div class="position-demo-item b"></div>
+                      <div class="position-demo-item c"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="position-card">
+                <h4 style="color: var(--sky)"><code>align-items</code></h4>
+                <p>Cross axis дагуу item-уудыг дээд, төв, доод тал руу тэгшлэнэ.</p>
+                <div class="position-demo-grid">
+                  <div class="position-demo-card">
+                    <h5><code>flex-start</code></h5>
+                    <div class="position-demo align-start">
+                      <div class="position-demo-item a"></div>
+                      <div class="position-demo-item b"></div>
+                      <div class="position-demo-item c"></div>
+                    </div>
+                  </div>
+                  <div class="position-demo-card">
+                    <h5><code>center</code></h5>
+                    <div class="position-demo align-center">
+                      <div class="position-demo-item a"></div>
+                      <div class="position-demo-item b"></div>
+                      <div class="position-demo-item c"></div>
+                    </div>
+                  </div>
+                  <div class="position-demo-card">
+                    <h5><code>flex-end</code></h5>
+                    <div class="position-demo align-end">
+                      <div class="position-demo-item a"></div>
+                      <div class="position-demo-item b"></div>
+                      <div class="position-demo-item c"></div>
+                    </div>
+                  </div>
+                  <div class="position-demo-card">
+                    <h5><code>stretch</code></h5>
+                    <div class="position-demo align-stretch">
+                      <div class="position-demo-item a"></div>
+                      <div class="position-demo-item b"></div>
+                      <div class="position-demo-item c"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <pre style="margin-top: 16px"><code class="hljs css" data-trim data-line-numbers>
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+            </code></pre>
+          </div>
+        </section>
+
+        <!-- <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Example Layout</div>
+            <div class="two-col">
+              <div>
+                <h3>Түгээмэл жишээ</h3>
+                <ul class="rule-list" style="margin-top: 14px">
+                  <li><code>justify-content: space-between</code> нь navbar-д логог зүүн, menu-г баруун талд тавихад түгээмэл.</li>
+                  <li><code>align-items: center</code> нь өндөр ялгаатай item-уудыг нэг шугаманд цэгцтэй харагдуулна.</li>
+                  <li>Card, button, avatar + text layout бүгд дээр ажиллана.</li>
+                </ul>
+              </div>
+              <div>
+                <img class="visual-shot" src="./images/flexbox-example.png" alt="Flexbox example layout" />
+              </div>
+            </div>
+          </div>
+        </section> -->
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Item Control</div>
+            <h2>Item бүр дээр ажиллах property-ууд</h2>
+            <div class="card-grid three" style="margin-top: 14px">
+              <div class="mini-card">
+                <h4 style="color: var(--mint)"><code>order</code></h4>
+                <p>Item-ийн харагдах дарааллыг өөрчилнө. Бага тоо эхэнд гарна. HTML дараалал өөрчлөгдөхгүй.</p>
+              </div>
+              <div class="mini-card">
+                <h4 style="color: var(--sky)"><code>align-self</code></h4>
+                <p>Зөвхөн нэг item-ийн cross axis байрлалыг өөрчилнө. Container дээрх <code>align-items</code>-ийг override хийж болно.</p>
+              </div>
+              <div class="mini-card">
+                <h4 style="color: var(--peach)"><code>flex-wrap</code></h4>
+                <p>Container дээр хэрэглэнэ. Item-ууд нэг мөрөнд багтахгүй бол дараагийн мөр рүү шилжинэ.</p>
+              </div>
+            </div>
+            <pre style="margin-top: 16px"><code class="hljs css" data-trim data-line-numbers>
+.container {
+  display: flex;
+  align-items: center;
+}
+
+.item-2 {
+  order: -1;
+  align-self: flex-end;
+}
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Wrap & Multi-Line</div>
+            <h2><code>flex-wrap</code> ба <code>align-content</code></h2>
+            <div class="two-col equal">
+              <div class="property-card">
+                <h4 style="color: var(--mint)"><code>flex-wrap</code></h4>
+                <p><code>nowrap</code> нь default. Багтахгүй item-ууд шахагдана эсвэл overflow болно.</p>
+                <p style="margin-top: 10px"><code>wrap</code> ашиглавал item-ууд дараагийн мөр рүү шилжинэ.</p>
+                <p style="margin-top: 10px"><code>wrap-reverse</code> бол мөрүүдийн cross axis чиглэлийг урвуулна.</p>
+              </div>
+              <div class="property-card">
+                <h4 style="color: var(--sky)"><code>align-content</code></h4>
+                <p>Энэ нь <strong>олон мөр болсон үед</strong> мөрүүд хоорондоо яаж байрлахыг шийднэ.</p>
+                <p style="margin-top: 10px">Жишээ value: <code>flex-start</code>, <code>center</code>, <code>space-between</code>, <code>space-around</code>.</p>
+                <p style="margin-top: 10px">Нэг мөр байвал ихэнхдээ нөлөө багатай.</p>
+              </div>
+            </div>
+            <pre style="margin-top: 16px"><code class="hljs css" data-trim data-line-numbers>
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-between;
+  gap: 12px;
+}
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Хураангуй Санах Ойлголт</div>
+            <table class="property-table">
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Хаана хэрэглэх вэ?</th>
+                  <th>Юуг шийддэг вэ?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>display: flex</code></td>
+                  <td>Container</td>
+                  <td>Flex орчин эхлүүлнэ</td>
+                </tr>
+                <tr>
+                  <td><code>flex-direction</code></td>
+                  <td>Container</td>
+                  <td>Row уу, column уу гэдгийг шийднэ</td>
+                </tr>
+                <tr>
+                  <td><code>justify-content</code></td>
+                  <td>Container</td>
+                  <td>Main axis дагуух байрлал, зай</td>
+                </tr>
+                <tr>
+                  <td><code>align-items</code></td>
+                  <td>Container</td>
+                  <td>Cross axis дагуух байрлал</td>
+                </tr>
+                <tr>
+                  <td><code>order</code></td>
+                  <td>Item</td>
+                  <td>Харагдах дараалал</td>
+                </tr>
+                <tr>
+                  <td><code>align-self</code></td>
+                  <td>Item</td>
+                  <td>Нэг item-ийн тусгай байрлал</td>
+                </tr>
+                <tr>
+                  <td><code>flex-wrap</code></td>
+                  <td>Container</td>
+                  <td>Олон мөр болгох эсэх</td>
+                </tr>
+                <tr>
+                  <td><code>align-content</code></td>
+                  <td>Container</td>
+                  <td>Олон мөрийн хоорондын байрлал</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Practice</div>
+            <div class="practice-grid">
+              <img src="./images/flexbox-practice-1.png" alt="Flexbox practice example 1" />
+              <img src="./images/flexbox-practice-2.png" alt="Flexbox practice example 2" />
+            </div>
+          </div>
+        </section>
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Practice</div>
+            <img src="./images/flexbox-practice-3.png" alt="Flexbox practice example 3" />
+          </div>
+        </section>
+
+        <section class="center">
+          <div class="lesson-card compact">
+            <div class="tag-pill">Дүгнэлт</div>
+            <h2 style="margin-bottom: 0.1em">Flexbox = элементүүдийг цэгцтэй байрлуулах хамгийн хэрэгтэй хэрэгсэл</h2>
+            <p class="muted" style="font-size: 0.56em">
+              `row / column` чиглэлээ сонгоод, <code>justify-content</code> ба <code>align-items</code>-аар байрлалаа удирд. Нэмээд <code>order</code>, <code>align-self</code>, <code>flex-wrap</code>,
+              <code>align-content</code> ашиглаад илүү уян layout хийж болно.
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a href="/">
+      <img src="../logo-white.svg" width="200" style="position: absolute; top: 10px; left: 10px" alt="Pinecone Academy" />
+    </a>
+
+    <script src="../configs/dist/reveal.js"></script>
+    <script src="../configs/plugin/notes/notes.js"></script>
+    <script src="../configs/plugin/markdown/markdown.js"></script>
+    <script src="../configs/plugin/highlight/highlight.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

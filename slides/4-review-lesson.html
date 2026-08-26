@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>HTML CSS Flexbox Review</title>
+
+    <link rel="stylesheet" href="../configs/dist/reset.css" />
+    <link rel="stylesheet" href="../configs/dist/reveal.css" />
+    <link rel="stylesheet" href="../configs/dist/theme/black.css" />
+    <link rel="stylesheet" href="../configs/plugin/highlight/monokai.css" />
+    <style>
+      :root {
+        --bg-1: #09131f;
+        --bg-2: #15324c;
+        --panel: rgba(8, 19, 33, 0.9);
+        --panel-soft: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f4fbff;
+        --muted: #bfd0de;
+        --mint: #90f5cb;
+        --sky: #6fd4ff;
+        --peach: #ffbb91;
+        --yellow: #ffe07a;
+        --pink: #ff93bd;
+      }
+
+      .reveal {
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(111, 212, 255, 0.16), transparent 24%),
+          radial-gradient(circle at bottom right, rgba(144, 245, 203, 0.14), transparent 22%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      }
+
+      .reveal .slides section,
+      .reveal .slides section section {
+        text-align: left;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        text-transform: none;
+        letter-spacing: -0.03em;
+      }
+
+      .reveal pre {
+        width: 100%;
+        margin: 0;
+        border-radius: 22px;
+        box-shadow: none;
+      }
+
+      .reveal pre code {
+        max-height: 420px;
+        padding: 16px !important;
+        font-size: 0.68em;
+        line-height: 1.45;
+      }
+
+      .hero-title {
+        font-size: 20px;
+        margin-bottom: 0.16em;
+      }
+
+      .accent {
+        color: var(--mint);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .center {
+        text-align: center !important;
+      }
+
+      .lesson-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        padding: 28px;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+      }
+
+      .lesson-card.compact {
+        padding: 22px;
+      }
+
+      .tag-pill,
+      .mini-card,
+      .compare-card,
+      .syntax-card,
+      .git-card,
+      .flow-step,
+      .browser-card {
+        border: 1px solid var(--line);
+      }
+
+      .tag-pill {
+        display: inline-block;
+        color: var(--sky);
+        background: rgba(255, 255, 255, 0.06);
+        padding: 8px 14px;
+        font-size: 0.5em;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .two-col.equal {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .mini-card,
+      .compare-card,
+      .syntax-card,
+      .git-card,
+      .flow-step {
+        background: var(--panel-soft);
+        border-radius: 24px;
+        padding: 18px;
+      }
+
+      .compare-card h3,
+      .syntax-card h3,
+      .git-card h3,
+      .mini-card h4,
+      .flow-step h4 {
+        margin: 0 0 10px;
+      }
+
+      .compare-card h3,
+      .syntax-card h3,
+      .git-card h3 {
+        font-size: 0.74em;
+      }
+
+      .compare-card p,
+      .syntax-card p,
+      .git-card p,
+      .mini-card p,
+      .flow-step p {
+        font-size: 0.5em;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .visual-browser {
+        background: #f8fbff;
+        color: #17304d;
+        border-radius: 26px;
+        overflow: hidden;
+        box-shadow: 0 18px 32px rgba(0, 0, 0, 0.22);
+      }
+
+      .browser-top {
+        background: #dbe8f8;
+        padding: 12px 16px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .browser-body {
+        padding: 20px;
+      }
+
+      .fake-page {
+        border: 2px dashed rgba(23, 48, 77, 0.18);
+        border-radius: 20px;
+        padding: 18px;
+      }
+
+      .fake-title {
+        width: 60%;
+        height: 18px;
+        border-radius: 999px;
+        background: #18334f;
+        margin-bottom: 12px;
+      }
+
+      .fake-text {
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: #cfe1f2;
+        margin-bottom: 10px;
+      }
+
+      .fake-text.short {
+        width: 76%;
+      }
+
+      .fake-button {
+        display: inline-block;
+        margin-top: 12px;
+        background: linear-gradient(135deg, #63cfff, #8ef7c6);
+        color: #16304a;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 0.52em;
+        font-weight: 700;
+      }
+
+      .layout-demo {
+        margin-top: 18px;
+        display: flex;
+        gap: 10px;
+        background: linear-gradient(135deg, rgba(111, 212, 255, 0.12), rgba(144, 245, 203, 0.12));
+        border-radius: 22px;
+        padding: 14px;
+      }
+
+      .layout-demo.column {
+        flex-direction: column;
+      }
+
+      .layout-box {
+        min-height: 54px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        color: #17304d;
+        font-size: 0.52em;
+        font-weight: 700;
+      }
+
+      .layout-box.a {
+        background: var(--mint);
+        flex: 1.3;
+      }
+
+      .layout-box.b {
+        background: var(--sky);
+        flex: 1;
+      }
+
+      .layout-box.c {
+        background: var(--peach);
+        flex: 0.9;
+      }
+
+      .syntax-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .syntax-example {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.05);
+        font-size: 0.5em;
+        line-height: 1.55;
+      }
+
+      .good {
+        color: var(--mint);
+      }
+
+      .bad {
+        color: var(--pink);
+      }
+
+      .flow-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        align-items: stretch;
+      }
+
+      .flow-step {
+        text-align: center;
+      }
+
+      .flow-icon {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 12px;
+        border-radius: 22px;
+        display: grid;
+        place-items: center;
+        font-size: 0.82em;
+        font-weight: 800;
+        color: #17304d;
+      }
+
+      .icon-add {
+        background: var(--mint);
+      }
+
+      .icon-commit {
+        background: var(--sky);
+      }
+
+      .icon-push {
+        background: var(--peach);
+      }
+
+      .icon-remote {
+        background: var(--yellow);
+      }
+
+      .command-chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .command-chip {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-size: 0.48em;
+      }
+
+      .rule-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 0.56em;
+        line-height: 1.65;
+      }
+
+      .rule-list li {
+        margin-bottom: 10px;
+      }
+
+      .memory-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        width: 1000px;
+       
+      }
+
+      @media (max-width: 1100px) {
+        .card-grid,
+        .flow-row,
+        .syntax-grid,
+        .memory-grid,
+        .two-col,
+        .two-col.equal {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="two-col">
+            <div class="lesson-card">
+              <div class="tag-pill">Review Lesson</div>
+              <h1 class="hero-title">HTML, CSS, Flexbox<br /><span class="accent">ялгаа + Git basics</span></h1>
+              <div class="command-chip-row">
+                <div class="command-chip">HTML = бүтэц</div>
+                <div class="command-chip">CSS = style</div>
+                <div class="command-chip">Flexbox = байрлал</div>
+                <div class="command-chip">Git = version control</div>
+              </div>
+            </div>
+
+            <div class="visual-browser">
+              <div class="browser-top">
+                <div class="dot" style="background: #ff7b7b"></div>
+                <div class="dot" style="background: #ffd76d"></div>
+                <div class="dot" style="background: #7be495"></div>
+              </div>
+              <div class="browser-body">
+                <div class="fake-page">
+                  <div class="fake-title"></div>
+                  <div class="fake-text"></div>
+                  <div class="fake-text short"></div>
+                  <div class="layout-demo">
+                    <div class="layout-box a">HTML</div>
+                    <div class="layout-box b">CSS</div>
+                    <div class="layout-box c">Flex</div>
+                  </div>
+                  <div class="fake-button">Publish</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">1 big idea</div>
+            <h2 style="margin-bottom: 18px">HTML, CSS, Flexbox ялгаа юу вэ?</h2>
+            <div class="card-grid">
+              <div class="compare-card">
+                <h3 style="color: var(--mint)">HTML</h3>
+                <p>Page дотор юу байхыг хэлнэ.</p>
+                <div class="syntax-example">
+                  <strong>Headings</strong><br />
+                  paragraph<br />
+                  button<br />
+                  image
+                </div>
+              </div>
+
+              <div class="compare-card">
+                <h3 style="color: var(--sky)">CSS</h3>
+                <p>Яаж харагдахыг шийднэ.</p>
+                <div class="syntax-example">
+                  color<br />
+                  font-size<br />
+                  background<br />
+                  border-radius
+                </div>
+              </div>
+
+              <div class="compare-card">
+                <h3 style="color: var(--peach)">Flexbox</h3>
+                <p>Элементүүд хаана, яаж зэрэгцэхийг зохицуулна.</p>
+                <div class="layout-demo" style="margin-top: 14px">
+                  <div class="layout-box a">1</div>
+                  <div class="layout-box b">2</div>
+                  <div class="layout-box c">3</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="two-col equal">
+            <div class="lesson-card">
+              <div class="tag-pill">Think like this</div>
+              <h2 style="margin-bottom: 18px">Нэг жишээ</h2>
+              <div class="memory-grid">
+                <div class="mini-card">
+                  <h4 style="color: var(--mint)">HTML = байшингийн суурь бүтэц</h4>
+                  <p>Өрөө, хаалга, цонх хаана байгааг гаргана.</p>
+                </div>
+                <div class="mini-card">
+                  <h4 style="color: var(--sky)">CSS = будаг, тавилга</h4>
+                  <p>Өнгө, хэмжээ, харагдах байдал.</p>
+                </div>
+                <div class="mini-card">
+                  <h4 style="color: var(--peach)">Flexbox = тавилгын байрлал</h4>
+                  <p>Зэрэгцээ, төвд, зайтай гэх мэтийг удирдана.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson-card">
+              <div class="tag-pill">Mini code</div>
+              <pre><code class="hljs html" data-trim data-line-numbers>
+<div class="card-row">
+  <button class="buy-button">
+    Buy now
+  </button>
+</div>
+              </code></pre>
+              <pre style="margin-top: 14px"><code class="hljs css" data-trim data-line-numbers>
+.card-row {
+  display: flex;
+  justify-content: center;
+}
+
+.buy-button {
+  background: skyblue;
+}
+              </code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Naming syntax</div>
+            <h2 style="margin-bottom: 18px">Class name & file name</h2>
+            <div class="syntax-grid">
+              <div class="syntax-card">
+                <h3 style="color: var(--mint)">Class name</h3>
+                <p>Ихэнхдээ <strong>kebab-case</strong> хэрэглэ.</p>
+                <div class="syntax-example">
+                  <div class="good">good: `main-card`</div>
+                  <div class="good">good: `nav-item`</div>
+                  <div class="good">good: `profile-image`</div>
+                  <br />
+                  <div class="bad">bad: `MainCard`</div>
+                  <div class="bad">bad: `nav_item`</div>
+                  <div class="bad">bad: `my class`</div>
+                </div>
+              </div>
+
+              <div class="syntax-card">
+                <h3 style="color: var(--sky)">File name</h3>
+                <p>Жижиг үсэг + dash хэрэглэвэл уншихад амар.</p>
+                <div class="syntax-example">
+                  <div class="good">good: `index.html`</div>
+                  <div class="good">good: `about-us.html`</div>
+                  <div class="good">good: `review-lesson.html`</div>
+                  <br />
+                  <div class="bad">bad: `About Us.html`</div>
+                  <div class="bad">bad: `Review_Lesson.html`</div>
+                  <div class="bad">bad: `MyFile.HTML`</div>
+                </div>
+              </div>
+            </div>
+            <div class="command-chip-row">
+              <div class="command-chip">small letters</div>
+              <div class="command-chip">space битгий хэрэглэ</div>
+              <div class="command-chip">dash `-` ашигла</div>
+              <div class="command-chip">утгатай нэр өг</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="lesson-card">
+            <div class="tag-pill">Git flow</div>
+            <h2 style="margin-bottom: 18px">`add` -> `commit` -> `push`</h2>
+            <div class="flow-row">
+              <div class="flow-step">
+                <div class="flow-icon icon-add">1</div>
+                <h4>`git add .`</h4>
+                <p>Өөрчилсөн файлуудаа stage хийнэ.</p>
+              </div>
+              <div class="flow-step">
+                <div class="flow-icon icon-commit">2</div>
+                <h4>`git commit -m ""`</h4>
+                <p>Юу өөрчилснөө тайлбартай хадгална.</p>
+              </div>
+              <div class="flow-step">
+                <div class="flow-icon icon-push">3</div>
+                <h4>`git push`</h4>
+                <p>GitHub руу илгээнэ.</p>
+              </div>
+              <div class="flow-step">
+                <div class="flow-icon icon-remote">4</div>
+                <h4>`remote`</h4>
+                <p>Төслийн GitHub хаягтай холбоно.</p>
+              </div>
+            </div>
+
+            <div class="two-col equal" style="margin-top: 22px">
+              <div class="git-card">
+                <h3 style="color: var(--mint)">Хамгийн түгээмэл команд</h3>
+                <ul class="rule-list">
+                  <li><code>git status</code> - одоогийн төлөв</li>
+                  <li><code>git add .</code> - бүх өөрчлөлт stage</li>
+                  <li><code>git commit -m "finish review slide"</code> - commit</li>
+                  <li><code>git push origin main</code> - GitHub руу push</li>
+                </ul>
+              </div>
+
+              <div class="git-card">
+                <h3 style="color: var(--yellow)">Remote холбоход</h3>
+                <pre><code class="hljs bash" data-trim data-line-numbers>
+git remote add origin <repo-url>
+git branch -M main
+git push -u origin main
+                </code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="center">
+          <div class="lesson-card compact">
+            <div class="tag-pill">Quick recap</div>
+            <h2 style="margin-bottom: 0.2em">HTML builds, CSS styles, Flexbox arranges, Git saves.</h2>
+            <p class="muted" style="font-size: 0.58em; margin-bottom: 18px">Naming дээр `kebab-case`, Git дээр `status -> add -> commit -> push` гэдгээ тогтоогоорой.</p>
+            <div class="command-chip-row" style="justify-content: center">
+              <div class="command-chip">`main-card`</div>
+              <div class="command-chip">`review-lesson.html`</div>
+              <div class="command-chip">`display: flex`</div>
+              <div class="command-chip">`git push origin main`</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a href="/">
+      <img src="../logo-white.svg" width="200" style="position: absolute; top: 10px; left: 10px" alt="Pinecone Academy" />
+    </a>
+
+    <script src="../configs/dist/reveal.js"></script>
+    <script src="../configs/plugin/notes/notes.js"></script>
+    <script src="../configs/plugin/markdown/markdown.js"></script>
+    <script src="../configs/plugin/highlight/highlight.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>
